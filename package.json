@@ -2,7 +2,7 @@
   "name": "jotify-moment",
   "version": "0.1.0",
   "engines": {
-    "node": ">=24.22.3"
+    "node": ">=24.24.0"
   },
   "private": true,
   "scripts": {
