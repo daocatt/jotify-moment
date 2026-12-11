@@ -198,7 +198,7 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
                     className={`flex flex-col items-center justify-center p-2 rounded-lg border text-xs gap-1 transition-all cursor-pointer ${
                       selected
                         ? "border-primary bg-primary/10 text-primary font-medium"
-                        : "border-border/60 hover:bg-muted text-muted-foreground hover:text-foreground"
+                        : "border-border-subtle hover:bg-muted text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <Icon size={16} />
@@ -238,7 +238,7 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
           </div>
 
           {/* Links: Product Link, Open Source & Source Code, Contact */}
-          <div className="space-y-3 rounded-lg border border-border/70 p-3 bg-muted/20">
+          <div className="space-y-3 rounded-lg border border-border p-3 bg-muted/20">
             <label className="text-xs font-medium text-foreground block">直达与体验链接</label>
 
             {/* 1. 产品链接 */}
@@ -339,7 +339,7 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
                   <button
                     type="button"
                     onClick={() => handleRemoveImage(idx)}
-                    className="absolute top-1 right-1 p-1 rounded-full bg-black/60 hover:bg-destructive text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    className="absolute top-1 right-1 rounded-md p-1 bg-black/60 hover:bg-destructive text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                     title="删除图片"
                   >
                     <Trash2 size={12} />
@@ -393,7 +393,7 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
           </div>
 
           {/* Submit & Cancel */}
-          <div className="flex justify-end gap-2 pt-2 border-t border-border/60">
+          <div className="flex justify-end gap-2 pt-2 border-t border-border-subtle">
             <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={submitting || uploadingImages}>
               取消
             </Button>

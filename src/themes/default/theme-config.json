@@ -2,10 +2,16 @@
   "id": "default",
   "name": "默认主题",
   "author": "System",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "经典卡片式时间线，结构清晰，层次分明",
   "features": {
     "supportedModes": ["light", "dark", "system"],
     "showCoverImage": true,
-    "showBio": true
+    "showBio": true,
+    "layout": {
+      "frame": "card",
+      "dividers": "subtle",
+      "postStyle": "card"
+    }
   }
 }

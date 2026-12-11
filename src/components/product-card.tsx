@@ -153,7 +153,7 @@ export function ProductCard({
   return (
     <div
       onClick={onClick}
-      className={`group relative rounded-xl border border-border/80 bg-gradient-to-br from-card via-card to-muted/30 p-3.5 sm:p-4 shadow-xs transition-all duration-200 hover:border-primary/30 hover:shadow-md ${
+      className={`group relative rounded-xl border border-border bg-gradient-to-br from-card via-card to-muted/30 p-3.5 sm:p-4 shadow-xs transition-all duration-200 hover:border-primary/30 hover:shadow-md ${
         onClick ? "cursor-pointer" : ""
       } ${className}`}
     >
@@ -164,7 +164,7 @@ export function ProductCard({
           <img
             src={meta.logoUrl}
             alt={meta.name}
-            className="size-11 sm:size-12 rounded-xl object-cover border border-border/80 shadow-xs shrink-0 bg-background"
+            className="size-11 sm:size-12 rounded-xl object-cover border border-border shadow-xs shrink-0 bg-background"
           />
         ) : (
           <div className="size-11 sm:size-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary shadow-xs">
@@ -178,7 +178,7 @@ export function ProductCard({
               {meta.name}
             </h4>
             {meta.version && (
-              <span className="text-[11px] text-muted-foreground font-mono px-1.5 py-0.5 rounded bg-muted/80 border border-border/50">
+              <span className="text-[11px] text-muted-foreground font-mono px-1.5 py-0.5 rounded bg-muted/80 border border-border">
                 v{meta.version}
               </span>
             )}
@@ -217,7 +217,7 @@ export function ProductCard({
           {meta.techStack.map((tech) => (
             <span
               key={tech}
-              className="text-[11px] px-2 py-0.5 rounded-md font-mono bg-muted/70 text-foreground/80 border border-border/60 transition-colors group-hover:border-border"
+              className="text-[11px] px-2 py-0.5 rounded-md font-mono bg-muted/70 text-foreground/80 border border-border transition-colors group-hover:border-border"
             >
               {tech}
             </span>
@@ -240,7 +240,7 @@ export function ProductCard({
           {images.map((img, idx) => (
             <div
               key={idx}
-              className="relative aspect-square bg-muted overflow-hidden rounded-lg border border-border/80 cursor-zoom-in group/img"
+              className="relative aspect-square bg-muted overflow-hidden rounded-lg border border-border cursor-zoom-in group/img"
               onClick={(e) => {
                 e.stopPropagation();
                 onOpenLightbox?.(imageUrls, idx);
@@ -261,7 +261,7 @@ export function ProductCard({
       {/* Action Links */}
       {hasAnyLink && (
         <div
-          className="flex items-center gap-2 mt-3.5 pt-3 border-t border-border/60 flex-wrap"
+          className="flex items-center gap-2 mt-3.5 pt-3 border-t border-border-subtle flex-wrap"
           onClick={(e) => e.stopPropagation()}
         >
           {meta.links?.website && (

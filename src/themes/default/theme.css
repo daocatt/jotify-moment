@@ -1,32 +1,92 @@
-[data-theme="default"] {
-  /* No generic families here — the body-level CJK/system fallbacks must stay reachable */
+/* ============================================================================
+ * Theme: default — 经典卡片式时间线
+ * Contract: docs/theme-architecture.md §3
+ * ========================================================================== */
+
+html[data-theme="default"] {
+  /* ── Typography ─────────────────────────────────────────────────────── */
   --theme-font-sans: var(--font-geist-sans);
-  --theme-line-height: 1.625;
+  --theme-line-height: 1.65;
+  --theme-font-size-base: 15px;
 
-  --theme-radius-card: 12px;
-  --theme-radius-avatar: 9999px;
-  --theme-card-padding: 16px;
-  --theme-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
   --theme-bg-app: #f4f4f5;
   --theme-bg-card: #ffffff;
+  --theme-bg-elevated: #ffffff;
+  --theme-bg-subtle: #f6f6f6;
+  --theme-bg-hover: rgba(17, 17, 17, 0.025);
+
+  /* ── Borders & dividers ─────────────────────────────────────────────── */
   --theme-border-color: #e4e4e7;
+  --theme-border-subtle: #ededed;
+  --theme-divider-color: #f0f0f0;
+  --theme-divider-width: 1px;
 
-  --theme-text-primary: #09090b;
-  --theme-text-secondary: #71717a;
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --theme-text-primary: #111111;
+  --theme-text-secondary: #6b7280;
+  --theme-text-tertiary: #9ca3af;
 
-  --theme-color-primary: #18181b;
-  --theme-color-link: #576b95;
+  /* ── Accent ─────────────────────────────────────────────────────────── */
+  --theme-color-primary: #111111;
+  --theme-color-primary-foreground: #ffffff;
+  --theme-color-accent: #0d9373;
+  --theme-color-accent-subtle: rgba(13, 147, 115, 0.08);
+  --theme-color-link: #0d9373;
+
+  /* ── Radius (small-radius system) ───────────────────────────────────── */
+  --theme-radius-xs: 3px;
+  --theme-radius-sm: 4px;
+  --theme-radius-md: 6px;
+  --theme-radius-lg: 8px;
+  --theme-radius-xl: 10px;
+  --theme-radius-2xl: 12px;
+  --theme-radius-card: 8px;
+  --theme-radius-avatar: 9999px;
+
+  /* ── Shadow (moderate) ──────────────────────────────────────────────── */
+  --theme-shadow-2xs: 0 1px 1px rgba(17, 17, 17, 0.03);
+  --theme-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --theme-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.03);
+  --theme-shadow-md: 0 4px 12px rgba(17, 17, 17, 0.07), 0 1px 3px rgba(17, 17, 17, 0.04);
+  --theme-shadow-lg: 0 12px 32px rgba(17, 17, 17, 0.1), 0 4px 10px rgba(17, 17, 17, 0.04);
+  --theme-shadow-xl: 0 24px 56px rgba(17, 17, 17, 0.14), 0 8px 20px rgba(17, 17, 17, 0.05);
+  --theme-card-shadow: var(--theme-shadow-xs);
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --theme-card-padding: 16px;
+  --theme-content-max-width: 36rem;
+  --theme-frame-border-width: 1px;
+  --theme-frame-radius: 10px;
+  --theme-frame-shadow: var(--theme-shadow-sm);
 }
 
-[data-theme="default"].dark {
-  --theme-bg-app: #09090b;
-  --theme-bg-card: #18181b;
-  --theme-border-color: #27272a;
+html[data-theme="default"].dark {
+  --theme-bg-app: #0a0a0a;
+  --theme-bg-card: #101010;
+  --theme-bg-elevated: #161616;
+  --theme-bg-subtle: #1a1a1a;
+  --theme-bg-hover: rgba(255, 255, 255, 0.04);
 
-  --theme-text-primary: #fafafa;
-  --theme-text-secondary: #a1a1aa;
+  --theme-border-color: #262626;
+  --theme-border-subtle: #1f1f1f;
+  --theme-divider-color: #1c1c1c;
 
-  --theme-color-primary: #fafafa;
-  --theme-color-link: #60a5fa;
+  --theme-text-primary: #f5f5f5;
+  --theme-text-secondary: #a1a1a1;
+  --theme-text-tertiary: #737373;
+
+  --theme-color-primary: #f5f5f5;
+  --theme-color-primary-foreground: #101010;
+  --theme-color-accent: #34d399;
+  --theme-color-accent-subtle: rgba(52, 211, 153, 0.12);
+  --theme-color-link: #34d399;
+
+  --theme-shadow-2xs: 0 1px 1px rgba(0, 0, 0, 0.24);
+  --theme-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --theme-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --theme-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --theme-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+  --theme-shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+  --theme-card-shadow: var(--theme-shadow-xs);
 }

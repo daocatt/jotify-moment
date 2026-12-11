@@ -15,7 +15,7 @@ export function MomentSkeleton({
   const items = Array.from({ length: count }, (_, i) => i);
 
   return (
-    <div className={cn("divide-y divide-border/60", className)}>
+    <div className={cn("app-divide-y", className)}>
       {items.map((idx) => {
         // Vary the skeleton layout slightly across multiple items to mimic real timeline variety
         const hasMedia = idx % 2 === 0;

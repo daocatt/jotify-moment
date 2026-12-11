@@ -116,7 +116,7 @@ export function MomentDetailDrawer({
       }`}
     >
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border/60 sticky top-0 bg-background/85 backdrop-blur-md z-20 shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle sticky top-0 bg-background/85 backdrop-blur-md z-20 shrink-0">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -139,7 +139,7 @@ export function MomentDetailDrawer({
             tabIndex={visible ? undefined : -1}
             aria-label="复制链接"
             title="复制链接"
-            className="size-7 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
+            className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
           >
             {copied ? <Check className="size-3.5 text-green-500" /> : <Link2 className="size-3.5" />}
           </button>
@@ -151,7 +151,7 @@ export function MomentDetailDrawer({
               tabIndex={visible ? undefined : -1}
               aria-label="新窗口打开"
               title="新窗口打开"
-              className="size-7 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
+              className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
             >
               <ExternalLink className="size-3.5" />
             </a>
@@ -162,7 +162,7 @@ export function MomentDetailDrawer({
             tabIndex={visible ? undefined : -1}
             aria-label="关闭"
             title="关闭 (Esc)"
-            className="size-7 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer ml-1"
+            className="size-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer ml-1"
           >
             <X className="size-4" />
           </button>
@@ -170,7 +170,7 @@ export function MomentDetailDrawer({
       </div>
 
       {/* Content Body */}
-      <div className="flex-1 overflow-y-auto divide-y divide-border/60 pb-20">
+      <div className="app-divide-y flex-1 overflow-y-auto pb-20">
         {loading && !post ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3 text-muted-foreground">
             <Loader2 className="size-5 animate-spin" />

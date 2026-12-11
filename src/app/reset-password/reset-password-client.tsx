@@ -70,7 +70,7 @@ export function ResetPasswordClient() {
 
   if (verifying) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-4">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
         <Loader2 className="animate-spin text-primary size-8" />
       </div>
     );
@@ -78,12 +78,12 @@ export function ResetPasswordClient() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-[400px] bg-white dark:bg-zinc-900 border border-border p-6 rounded-2xl shadow-sm text-center space-y-4">
-          <div className="w-12 h-12 bg-green-50 dark:bg-green-950/20 text-green-600 rounded-full flex items-center justify-center mx-auto">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
+        <div className="w-full max-w-[400px] rounded-xl border border-border bg-card p-6 shadow-lg text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
             <KeyRound className="size-6" />
           </div>
-          <h2 className="text-lg font-bold text-foreground">密码重置成功</h2>
+          <h2 className="text-lg font-bold tracking-[-0.015em] text-foreground">密码重置成功</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             您的账户密码已成功重置。正在为您跳转到主页，请使用新密码重新登录...
           </p>
@@ -97,12 +97,12 @@ export function ResetPasswordClient() {
 
   if (!tokenValid) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-[400px] bg-white dark:bg-zinc-900 border border-border p-6 rounded-2xl shadow-sm text-center space-y-4">
-          <div className="w-12 h-12 bg-red-50 dark:bg-red-950/20 text-red-600 rounded-full flex items-center justify-center mx-auto">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
+        <div className="w-full max-w-[400px] rounded-xl border border-border bg-card p-6 shadow-lg text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
             <KeyRound className="size-6" />
           </div>
-          <h2 className="text-lg font-bold text-foreground">重置链接无效</h2>
+          <h2 className="text-lg font-bold tracking-[-0.015em] text-foreground">重置链接无效</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             此密码重置链接无效、已过期或已使用，请重新回到主页登录弹窗中申请密码重置。
           </p>
@@ -115,13 +115,13 @@ export function ResetPasswordClient() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-[400px] bg-white dark:bg-zinc-900 border border-border p-6 rounded-2xl shadow-sm space-y-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
+      <div className="w-full max-w-[400px] rounded-xl border border-border bg-card p-6 shadow-lg space-y-4">
         <div className="text-center space-y-1.5">
-          <div className="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-2">
+          <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-2">
             <KeyRound className="size-6" />
           </div>
-          <h2 className="text-lg font-bold text-foreground">重置您的密码</h2>
+          <h2 className="text-lg font-bold tracking-[-0.015em] text-foreground">重置您的密码</h2>
           <p className="text-xs text-muted-foreground">
             请输入您的新密码
           </p>

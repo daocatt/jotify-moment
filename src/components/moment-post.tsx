@@ -18,6 +18,7 @@ import { ProductCard, resolveProductShowcaseMeta } from "@/components/product-ca
 import { parseEmbedUrl } from "@/lib/embed-parser";
 import { toast } from "sonner";
 import { useConfirmDialog } from "@/components/ui/confirm-dialog";
+import { AudioPlayer } from "@/components/ui/audio-player";
 
 const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -595,7 +596,7 @@ export const MomentPost = memo(function MomentPost({
 
 
   return (
-    <div className="flex gap-4 p-4 border-b border-border/80 bg-card hover:bg-muted/15 transition-colors duration-200">
+    <div className="app-hover flex gap-4 p-4 bg-card">
       <button
         type="button"
         onClick={goToUserHome}
@@ -620,7 +621,7 @@ export const MomentPost = memo(function MomentPost({
               type="button"
               onClick={goToUserHome}
               disabled={!post.user.slug}
-              className="font-medium text-[#576B95] dark:text-blue-400 text-[15px] cursor-pointer hover:underline disabled:cursor-default disabled:hover:no-underline tracking-tight"
+              className="font-medium text-[var(--theme-color-link)] text-[15px] cursor-pointer hover:underline disabled:cursor-default disabled:hover:no-underline tracking-tight"
             >
               {post.user.name}
             </button>
@@ -639,7 +640,7 @@ export const MomentPost = memo(function MomentPost({
                     size="sm"
                     variant="outline"
                     onClick={handleApprovePost}
-                    className="min-h-0 h-5 py-0 px-2 text-[11px] bg-white dark:bg-zinc-900 border-green-500/30 text-green-600 hover:bg-green-500/10 rounded font-medium leading-none flex items-center"
+                    className="min-h-0 h-5 py-0 px-2 text-[11px] bg-card border-green-500/30 text-green-600 hover:bg-green-500/10 rounded-xs font-medium leading-none flex items-center"
                   >
                     <CheckCircle className="mr-0.5 size-2.5" /> 审核通过
                   </Button>
@@ -668,7 +669,7 @@ export const MomentPost = memo(function MomentPost({
 
         {/* Content Body (Markdown) */}
         {editingPost ? (
-          <div className="bg-card border border-border rounded-xl p-3 shadow-sm space-y-3">
+          <div className="bg-card border border-border rounded-lg p-3 shadow-xs space-y-3">
             <div className="relative">
               <Textarea
                 ref={editPostTextareaRef}
@@ -719,13 +720,12 @@ export const MomentPost = memo(function MomentPost({
                 {editMediaFiles.map((file, idx) => {
                   if (file.type !== "audio") return null;
                   return (
-                    <div key={idx} className="relative flex items-center gap-2 px-3 h-10 bg-[#F2F2F2] dark:bg-muted rounded-lg border border-border group">
-                      <Mic className="size-4 text-green-500 shrink-0" />
-                      <span className="text-xs text-neutral-600 dark:text-neutral-300 font-medium flex-1">语音消息</span>
+                    <div key={idx} className="group flex items-center gap-2">
+                      <AudioPlayer src={file.url} duration={file.duration} className="flex-1" />
                       <button
                         type="button"
                         onClick={() => removeEditMedia(idx)}
-                        className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-0 transition-colors hover:bg-muted hover:text-destructive group-hover:opacity-100"
                         title="删除此语音"
                       >
                         <Trash2 size={14} />
@@ -768,10 +768,10 @@ export const MomentPost = memo(function MomentPost({
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-2 border-t border-border/60">
+            <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
               <div className="flex items-center gap-1">
                 {/* Markdown toolbar */}
-                <div className="flex items-center gap-0.5 mr-1 pr-1 border-r border-border/60">
+                <div className="flex items-center gap-0.5 mr-1 pr-1 border-r border-border-subtle">
                   <button
                     type="button"
                     onClick={() => toggleEditLinePrefix("### ")}
@@ -841,7 +841,7 @@ export const MomentPost = memo(function MomentPost({
                 <button
                   type="button"
                   onClick={editIsRecording ? stopEditRecording : startEditRecording}
-                  className={`p-1.5 rounded-full transition-colors ${
+                  className={`rounded-md p-1.5 transition-colors ${
                     editIsRecording ? "text-red-500 bg-red-500/10 hover:bg-red-500/20" : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                   disabled={editUploading}
@@ -852,13 +852,13 @@ export const MomentPost = memo(function MomentPost({
 
                 {/* Layout Mode Toggle in toolbar if 2+ images (pure icon buttons) */}
                 {editMediaFiles.filter((f) => f.type === "image").length >= 2 && (
-                  <div className="inline-flex items-center bg-muted/80 rounded-lg p-0.5 border border-border/80 ml-1">
+                  <div className="inline-flex items-center bg-muted/80 rounded-lg p-0.5 border border-border ml-1">
                     <button
                       type="button"
                       onClick={() => setEditImageLayout("grid")}
                       className={`p-1.5 rounded-md transition-all ${
                         editImageLayout === "grid"
-                          ? "bg-background text-foreground shadow-sm"
+                          ? "bg-background text-foreground shadow-xs"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                       title="九宫格排版"
@@ -871,7 +871,7 @@ export const MomentPost = memo(function MomentPost({
                       onClick={() => setEditImageLayout("carousel")}
                       className={`p-1.5 rounded-md transition-all ${
                         editImageLayout === "carousel"
-                          ? "bg-background text-foreground shadow-sm"
+                          ? "bg-background text-foreground shadow-xs"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                       title="横向轮播排版"
@@ -900,8 +900,12 @@ export const MomentPost = memo(function MomentPost({
           </div>
         ) : null}
 
-        {/* Audio voice bubble player (Wechat-Style long bar with progress) */}
-        {voiceFile && <VoicePlayer file={voiceFile} />}
+        {/* Voice message player */}
+        {voiceFile && (
+          <div className="mt-2">
+            <AudioPlayer src={voiceFile.url} duration={voiceFile.duration} />
+          </div>
+        )}
 
         {/* Videos Display */}
         {videoFile && (
@@ -959,7 +963,7 @@ export const MomentPost = memo(function MomentPost({
               {images.map((img, idx) => (
                 <div
                   key={idx}
-                  className="relative aspect-square bg-muted overflow-hidden rounded-md border border-border/80 cursor-zoom-in group/img"
+                  className="relative aspect-square bg-muted overflow-hidden rounded-md border border-border cursor-zoom-in group/img"
                   onClick={() => onOpenLightbox(imageUrls, idx)}
                   onContextMenu={(e) => e.preventDefault()}
                 >
@@ -1019,7 +1023,7 @@ export const MomentPost = memo(function MomentPost({
             </button>
             {showEmojiPicker && (
               <div
-                className={`t-dropdown ${emojiClosing ? "is-closing" : "is-open"} absolute left-0 bottom-8 z-30 flex items-center gap-1 p-1 bg-popover/85 backdrop-blur-sm rounded-full border border-border/30`}
+                className={`t-dropdown ${emojiClosing ? "is-closing" : "is-open"} absolute left-0 bottom-8 z-30 flex items-center gap-1 p-1 bg-popover/85 backdrop-blur-sm rounded-full border border-border`}
                 onTransitionEnd={() => {
                   if (emojiClosing) {
                     setShowEmojiPicker(false);
@@ -1227,15 +1231,15 @@ export const MomentPost = memo(function MomentPost({
 
         {/* Reactions List and Comments Container */}
         {(postState.reactions.length > 0 || post.comments.length > 0) && (
-          <div className="bg-[#F7F7F7] dark:bg-muted/40 rounded-lg border border-border/40 p-2.5 space-y-2 mt-2 max-w-lg">
+          <div className="bg-muted/40 rounded-lg border border-border p-2.5 space-y-2 mt-2 max-w-lg">
             {/* Reactions (Likes & Emojis) */}
             {(() => {
               const totalReactions = postState.reactionSummary?.total ?? postState.reactions.length;
               if (totalReactions === 0) return null;
               const emojiCounts: Record<string, number> = postState.reactionSummary?.byEmoji ?? {};
               return (
-                <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#576B95] dark:text-blue-400 border-b border-border/30 pb-2 last:border-b-0 last:pb-0 transition-all duration-300">
-                  <Heart size={12} className="text-[#576B95] dark:text-blue-400 shrink-0" />
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--theme-color-link)] border-b border-border-subtle pb-2 last:border-b-0 last:pb-0 transition-all duration-300">
+                  <Heart size={12} className="text-[var(--theme-color-link)] shrink-0" />
                   {(() => {
                     if (totalReactions > 3) {
                       const firstPersonName = postState.reactions[0]?.userId.name ?? "";
@@ -1267,12 +1271,12 @@ export const MomentPost = memo(function MomentPost({
 
             {/* Comments List */}
             {post.comments.length > 0 && (
-              <div className="space-y-1.5 border-t border-border/30 pt-2 first:border-t-0 first:pt-0">
+              <div className="space-y-1.5 border-t border-border-subtle pt-2 first:border-t-0 first:pt-0">
                 {!commentsExpanded ? (
                   <button
                     type="button"
                     onClick={() => setCommentsExpanded(true)}
-                    className="text-xs text-[#576B95] dark:text-blue-400 font-medium hover:underline flex items-center gap-1 py-0.5"
+                    className="text-xs text-[var(--theme-color-link)] font-medium hover:underline flex items-center gap-1 py-0.5"
                   >
                     <span>💬 查看全部 {post.comments.length} 条评论</span>
                   </button>
@@ -1307,7 +1311,7 @@ export const MomentPost = memo(function MomentPost({
                                     setShowCommentInput(true);
                                     setTimeout(() => commentInputRef.current?.focus(), 50);
                                   }}
-                                  className="font-medium text-[#576B95] dark:text-blue-400 cursor-pointer hover:underline"
+                                  className="font-medium text-[var(--theme-color-link)] cursor-pointer hover:underline"
                                   title="点击回复TA"
                                 >
                                   {comment.userId.name}
@@ -1390,7 +1394,7 @@ export const MomentPost = memo(function MomentPost({
                     <button
                       type="button"
                       onClick={() => setCommentsExpanded(false)}
-                      className="text-xs text-[#576B95] dark:text-blue-400 font-medium hover:underline flex items-center gap-1 mt-2 pt-1 border-t border-border/30 w-full text-left"
+                      className="text-xs text-[var(--theme-color-link)] font-medium hover:underline flex items-center gap-1 mt-2 pt-1 border-t border-border-subtle w-full text-left"
                     >
                       <span>收起评论</span>
                     </button>
@@ -1405,56 +1409,6 @@ export const MomentPost = memo(function MomentPost({
     </div>
   );
 });
-
-// Playback progress ticks (~4 events/sec) are localized here so they never
-// re-render the parent post (and re-parse its markdown) while a voice plays.
-function VoicePlayer({ file }: { file: { url: string; duration?: number } }) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const togglePlay = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-    } else {
-      audio.play().catch(() => toast.error("播放音频失败"));
-      setIsPlaying(true);
-    }
-  };
-
-  return (
-    <div className="py-1">
-      <audio
-        ref={audioRef}
-        src={file.url}
-        onEnded={() => { setIsPlaying(false); setProgress(0); }}
-        onTimeUpdate={() => {
-          const audio = audioRef.current;
-          if (audio && audio.duration) {
-            setProgress(Math.min(1, audio.currentTime / audio.duration));
-          }
-        }}
-        className="hidden"
-      />
-      <div
-        onClick={togglePlay}
-        className="inline-flex items-center gap-2.5 h-10 px-3 bg-[#F2F2F2] dark:bg-muted active:opacity-80 border border-border rounded-full cursor-pointer transition-all hover:bg-neutral-200 dark:hover:bg-neutral-800 whitespace-nowrap"
-        style={{ width: `${Math.min(280, Math.max(200, 140 + (file.duration || 5) * 8))}px` }}
-      >
-        <Volume2 className={`size-4 shrink-0 ${isPlaying ? "text-green-500" : "text-neutral-600 dark:text-neutral-400"}`} />
-        <div className="flex-1 h-1 rounded-full bg-neutral-300 dark:bg-neutral-600 overflow-hidden">
-          <div className="h-full bg-green-500 rounded-full transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
-        </div>
-        <span className="text-xs text-neutral-600 dark:text-neutral-400 font-semibold shrink-0 tabular-nums">
-          {file.duration ? `${file.duration}"` : '5"'}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function LazyImage({ src, alt }: { src: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);
@@ -1471,7 +1425,7 @@ function LazyImage({ src, alt }: { src: string; alt: string }) {
   }, []);
 
   return (
-    <div className={`relative w-full h-full bg-neutral-100 dark:bg-zinc-900 transition-all duration-300 ${!loaded ? "animate-pulse" : ""}`}>
+    <div className={`relative w-full h-full bg-muted transition-all duration-300 ${!loaded ? "animate-pulse" : ""}`}>
       <img
         ref={imgRef}
         src={src}

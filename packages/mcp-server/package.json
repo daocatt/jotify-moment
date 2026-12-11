@@ -1,6 +1,6 @@
 {
   "name": "jotify-moment-mcp",
-  "version": "0.1.0",
+  "version": "0.0.2",
   "description": "Model Context Protocol (MCP) server for Jotify Moment — publish moments, upload images and query posts from Claude, Cursor or any AI Agent.",
   "main": "dist/index.js",
   "type": "module",

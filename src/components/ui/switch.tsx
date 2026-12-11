@@ -20,11 +20,11 @@ function Switch({
         "data-[size=default]:h-5 data-[size=default]:w-9",
         "data-[size=sm]:h-4 data-[size=sm]:w-7",
         // Unchecked state: refined border and soft inner shadow
-        "data-unchecked:bg-zinc-200/90 data-unchecked:border data-unchecked:border-zinc-300/80 data-unchecked:shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]",
-        "dark:data-unchecked:bg-zinc-700/80 dark:data-unchecked:border-zinc-600/80 dark:data-unchecked:shadow-[inset_0_1px_2px_rgba(0,0,0,0.25)]",
-        // Checked state: vibrant WeChat/Apple emerald green with crisp border
-        "data-checked:bg-emerald-500 data-checked:border data-checked:border-emerald-500 data-checked:shadow-[0_1px_3px_rgba(16,185,129,0.25)]",
-        "dark:data-checked:bg-emerald-500 dark:data-checked:border-emerald-500",
+        "data-unchecked:bg-muted data-unchecked:border data-unchecked:border-border data-unchecked:shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]",
+        "dark:data-unchecked:bg-input/60 dark:data-unchecked:border-border dark:data-unchecked:shadow-[inset_0_1px_2px_rgba(0,0,0,0.25)]",
+        // Checked state: theme accent
+        "data-checked:bg-[var(--theme-color-accent)] data-checked:border data-checked:border-[var(--theme-color-accent)] data-checked:shadow-xs",
+        "dark:data-checked:bg-[var(--theme-color-accent)] dark:data-checked:border-[var(--theme-color-accent)]",
         className
       )}
       {...props}

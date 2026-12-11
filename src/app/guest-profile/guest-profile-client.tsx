@@ -94,28 +94,28 @@ export function GuestProfileClient() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <Loader2 className="animate-spin text-primary size-8" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center p-4">
+    <div className="flex min-h-screen flex-col items-center bg-background p-4">
       <div className="w-full max-w-[400px]">
         <div className="flex items-center gap-3 mb-8 mt-4">
           <Button
             variant="ghost"
             size="icon"
             onClick={() => router.push("/")}
-            className="size-8 rounded-full"
+            className="size-8 rounded-md"
           >
             <ArrowLeft size={18} />
           </Button>
-          <h1 className="text-lg font-bold text-foreground">访客资料</h1>
+          <h1 className="text-lg font-bold tracking-[-0.015em] text-foreground">访客资料</h1>
         </div>
 
-        <div className="bg-white dark:bg-zinc-900 border border-border rounded-2xl shadow-sm p-6 space-y-6">
+        <div className="space-y-6 rounded-xl border border-border bg-card p-6 shadow-lg">
           <div className="space-y-1">
             <label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
               <Mail size={12} /> 注册邮箱

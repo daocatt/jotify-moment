@@ -20,7 +20,7 @@ const TURNSTILE_ENABLED = !!TURNSTILE_SITE_KEY;
 
 // Unified refined form styling
 const formInputClass =
-  "h-9 rounded-md border-input/80 bg-background/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:bg-zinc-900/50 dark:border-zinc-800 dark:shadow-[0_1px_2px_rgba(0,0,0,0.25)] focus-visible:bg-background dark:focus-visible:bg-zinc-900/80 focus-visible:ring-2 focus-visible:ring-ring/25 focus-visible:border-ring transition-all duration-150";
+  "h-9 rounded-md border-input bg-background shadow-xs dark:bg-input/20 dark:border-border  focus-visible:bg-background dark:focus-visible:bg-input/30 focus-visible:ring-2 focus-visible:ring-ring/25 focus-visible:border-ring transition-all duration-150";
 
 interface AuthModalsProps {
   isOpen: boolean;

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Image as ImageIcon, Video, Mic, Trash2, Square, Loader2, Heading3, Bold, List, Hash, Globe, LayoutGrid, GalleryHorizontal, X } from "lucide-react";
 import { createPostAction } from "@/app/actions/posts";
 import { parseEmbedUrl } from "@/lib/embed-parser";
+import { AudioPlayer } from "@/components/ui/audio-player";
 
 const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -314,7 +315,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
   const imageFilesCount = mediaFiles.filter((f) => f.type === "image").length;
 
   return (
-    <div className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-4">
+    <div className="rounded-lg border border-border bg-card p-4 shadow-xs space-y-4">
       <div className="relative">
         <Textarea
           ref={textareaRef}
@@ -331,7 +332,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
             disabled={loading || uploading || isRecording}
             aria-label="关闭发布区域"
             title="关闭发布区域"
-            className="absolute top-0 right-0 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="absolute top-0 right-0 rounded-md p-1 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <X size={16} />
           </button>
@@ -374,12 +375,12 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
           {mediaFiles.map((file, idx) => {
             if (file.type !== "audio") return null;
             return (
-              <div key={idx} className="relative flex items-center gap-2 px-3 h-10 bg-[#F2F2F2] dark:bg-muted rounded-lg border border-border group">
-                <Mic className="size-4 text-green-500 shrink-0" />
-                <span className="text-xs text-neutral-600 dark:text-neutral-300 font-medium flex-1">语音消息</span>
+              <div key={idx} className="group flex items-center gap-2">
+                <AudioPlayer src={file.url} className="flex-1" />
                 <button
                   onClick={() => removeMedia(idx)}
-                  className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-0 transition-colors hover:bg-muted hover:text-destructive group-hover:opacity-100"
+                  title="删除此语音"
                 >
                   <Trash2 size={14} />
                 </button>
@@ -421,14 +422,14 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-subtle">
         <div className="flex flex-wrap items-center gap-1">
           {/* Markdown toolbar */}
-          <div className="flex items-center gap-0.5 mr-1 pr-1 border-r border-border/60">
+          <div className="flex items-center gap-0.5 mr-1 pr-1 border-r border-border-subtle">
             <button
               type="button"
               onClick={() => toggleLinePrefix("### ")}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors"
+              className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               title="标题"
             >
               <Heading3 size={18} />
@@ -436,7 +437,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
             <button
               type="button"
               onClick={() => wrapSelection("**", "**")}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors"
+              className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               title="加粗"
             >
               <Bold size={18} />
@@ -444,7 +445,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
             <button
               type="button"
               onClick={() => toggleLinePrefix("- ")}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors"
+              className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               title="列表"
             >
               <List size={18} />
@@ -452,7 +453,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
             <button
               type="button"
               onClick={insertHashtag}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-full transition-colors"
+              className="rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               title="添加话题标签 (#话题)"
             >
               <Hash size={18} />
@@ -460,7 +461,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
           </div>
 
           {/* Image button */}
-          <label className={`p-2 text-muted-foreground rounded-full transition-colors ${
+          <label className={`rounded-md p-2 text-muted-foreground transition-colors ${
             uploading || isRecording ? "cursor-not-allowed pointer-events-none opacity-50" : "hover:text-foreground hover:bg-muted cursor-pointer"
           }`}>
             <ImageIcon size={20} />
@@ -477,13 +478,13 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
 
           {/* Image Layout Toggle Pill if images >= 2 (pure icon buttons with tooltips) */}
           {imageFilesCount >= 2 && (
-            <div className="inline-flex items-center bg-muted/80 rounded-lg p-0.5 border border-border/80 ml-1">
+            <div className="inline-flex items-center bg-muted/80 rounded-lg p-0.5 border border-border ml-1">
               <button
                 type="button"
                 onClick={() => setImageLayout("grid")}
                 className={`p-1.5 rounded-md transition-all ${
                   imageLayout === "grid"
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 title="九宫格排版"
@@ -496,7 +497,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
                 onClick={() => setImageLayout("carousel")}
                 className={`p-1.5 rounded-md transition-all ${
                   imageLayout === "carousel"
-                    ? "bg-background text-foreground shadow-sm"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 title="横向轮播排版"
@@ -508,7 +509,7 @@ export function PostEditor({ onSuccess, onCancel }: PostEditorProps) {
           )}
 
           {/* Video button */}
-          <label className={`p-2 text-muted-foreground rounded-full transition-colors ${
+          <label className={`rounded-md p-2 text-muted-foreground transition-colors ${
             uploading || isRecording ? "cursor-not-allowed pointer-events-none opacity-50" : "hover:text-foreground hover:bg-muted cursor-pointer"
           }`}>
             <Video size={20} />

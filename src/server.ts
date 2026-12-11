@@ -45,6 +45,15 @@ import manifest from "@/app/manifest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 
+// 设计系统总览页（/design）是开发工具，生产环境必须不可访问。
+// `scripts/build-server.mjs` 会在生产打包时把 __JOTIFY_DEV__ 注入为 false；
+// 开发环境（tsx watch）没有该常量，回退到 NODE_ENV 判断。
+declare const __JOTIFY_DEV__: boolean | undefined;
+const IS_DEV =
+  typeof __JOTIFY_DEV__ === "undefined"
+    ? process.env.NODE_ENV !== "production"
+    : __JOTIFY_DEV__;
+
 const app = new Hono();
 
 app.use("*", compress());
@@ -315,7 +324,9 @@ let template = "";
 let ssrRender: ((url: string, initialData?: Record<string, unknown>) => string) | null = null;
 
 function loadTemplate() {
-  if (!template) {
+  // In dev the client bundle is rebuilt out-of-band, so re-read the template
+  // every request to pick up new asset hashes without restarting the server.
+  if (!template || IS_DEV) {
     const templatePath = path.resolve("./dist/client/index.html");
     if (fs.existsSync(templatePath)) {
       template = fs.readFileSync(templatePath, "utf-8");
@@ -327,10 +338,11 @@ function loadTemplate() {
 }
 
 async function getSsrRender() {
-  if (!ssrRender) {
+  if (!ssrRender || IS_DEV) {
     const serverEntryPath = path.resolve("./dist/server/entry-server.mjs");
     if (fs.existsSync(serverEntryPath)) {
-      const mod = await import(serverEntryPath);
+      // Cache-bust in dev so a rebuilt SSR bundle is picked up immediately.
+      const mod = await import(IS_DEV ? `${serverEntryPath}?t=${Date.now()}` : serverEntryPath);
       ssrRender = mod.render;
     }
   }
@@ -459,6 +471,21 @@ app.get("/register", (c) =>
     "/register"
   )
 );
+
+// 设计系统总览页：仅开发环境可用
+app.get("/design", (c) => {
+  if (!IS_DEV) {
+    return c.text("Not Found", 404);
+  }
+  return handleSsr(
+    c,
+    async () => ({
+      initialData: {},
+      metadata: { title: "设计系统 - Jotify Moment", robots: "noindex, nofollow" },
+    }),
+    "/design"
+  );
+});
 
 // Fallback SPA route handler
 app.get("*", (c) =>

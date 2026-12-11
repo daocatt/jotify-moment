@@ -2,12 +2,16 @@
   "id": "wechat-classic",
   "name": "微信经典",
   "author": "jotify",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "微信朋友圈复刻：直角、无阴影、强分割线",
   "features": {
-    "supportedModes": [
-      "light"
-    ],
+    "supportedModes": ["light"],
     "showCoverImage": false,
-    "showBio": true
+    "showBio": true,
+    "layout": {
+      "frame": "card",
+      "dividers": "strong",
+      "postStyle": "card"
+    }
   }
 }

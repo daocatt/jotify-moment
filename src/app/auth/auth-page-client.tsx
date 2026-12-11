@@ -21,7 +21,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const TURNSTILE_ENABLED = !!TURNSTILE_SITE_KEY;
 
 const formInputClass =
-  "h-10 rounded-lg border-input/80 bg-background/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:bg-zinc-900/50 dark:border-zinc-800 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:border-primary transition-all duration-150 text-sm";
+  "h-10 rounded-md border border-input bg-background text-sm shadow-xs transition-all duration-150 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 dark:border-border dark:bg-input/20";
 
 export interface AuthPageClientProps {
   initialMode?: "login" | "register";
@@ -70,10 +70,12 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
     }
   }, [clientId]);
 
-  // 如果禁止注册且当前在 register，自动切到 login
+  // 如果禁止注册且当前在 register，渲染时直接按 login 处理（派生状态，避免 effect 内 setState）
+  const effectiveMode: "login" | "register" =
+    !allowRegistration && mode === "register" ? "login" : mode;
+
   useEffect(() => {
     if (!allowRegistration && mode === "register") {
-      setMode("login");
       toast.error("管理员已关闭注册通道");
     }
   }, [allowRegistration, mode]);
@@ -139,7 +141,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
     setLoading(true);
 
     try {
-      if (mode === "login") {
+      if (effectiveMode === "login") {
         const res = await loginAction({
           email,
           password,
@@ -181,7 +183,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
   const isDark = theme === "dark";
 
   return (
-    <div className="min-h-screen bg-neutral-50/60 dark:bg-zinc-950 flex flex-col justify-between selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-background flex flex-col justify-between selection:bg-primary/20 selection:text-primary">
       {/* 顶部简洁导航 */}
       <header className="w-full max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 group">
@@ -189,7 +191,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
           <img
             src="/logo-rounded.svg"
             alt="Jotify Moment Logo"
-            className="size-8 rounded-lg shadow-2xs group-hover:scale-105 transition-transform"
+            className="size-8 rounded-md shadow-2xs transition-transform group-hover:scale-105"
           />
           <span className="font-semibold text-base tracking-tight text-foreground">
             Jotify Moment
@@ -201,14 +203,14 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
             variant="ghost"
             size="icon"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="size-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/80"
+            className="size-9 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             title="切换浅色/深色主题"
           >
             {isDark ? <Sun size={17} /> : <Moon size={17} />}
           </Button>
           <Link
             href="/"
-            className="text-xs text-muted-foreground hover:text-foreground px-2.5 py-1.5 rounded-lg hover:bg-muted/80 transition-colors"
+            className="rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             返回主站
           </Link>
@@ -217,11 +219,11 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
 
       {/* 登录/注册核心卡片 */}
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6 my-4">
-        <div className="w-full max-w-[420px] bg-card border border-border/80 rounded-2xl shadow-sm p-6 sm:p-8 relative backdrop-blur-xs">
+        <div className="relative w-full max-w-[420px] rounded-xl border border-border bg-card p-6 shadow-lg sm:p-8">
           {/* 自定义域名来源标头提示 */}
           {clientId && (
-            <div className="mb-6 p-3 rounded-xl bg-primary/5 border border-primary/15 flex items-center gap-3">
-              <div className="size-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <div className="mb-6 flex items-center gap-3 rounded-lg border border-primary/15 bg-primary/5 p-3">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                 <Globe size={18} />
               </div>
               <div className="flex-1 min-w-0 text-left">
@@ -240,10 +242,10 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
           {/* 表单标题 */}
           <div className="text-left mb-6">
             <h1 className="text-xl font-bold tracking-tight text-foreground">
-              {mode === "login" ? "欢迎回来" : "创建新账户"}
+              {effectiveMode === "login" ? "欢迎回来" : "创建新账户"}
             </h1>
             <p className="text-xs text-muted-foreground mt-1">
-              {mode === "login"
+              {effectiveMode === "login"
                 ? "登录您的账户以继续访问与互动"
                 : "注册一个新账户加入 Jotify Moment"}
             </p>
@@ -251,7 +253,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
 
           {/* 表单内容 */}
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === "register" && (
+            {effectiveMode === "register" && (
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-muted-foreground">昵称</label>
                 <Input
@@ -277,7 +279,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
               />
             </div>
 
-            {mode === "register" && (
+            {effectiveMode === "register" && (
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-muted-foreground">邮箱验证码</label>
                 <div className="flex gap-2">
@@ -295,7 +297,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
                     variant="outline"
                     onClick={handleSendCode}
                     disabled={loading || countdown > 0}
-                    className="whitespace-nowrap min-w-[104px] h-10 rounded-lg text-xs font-medium active:scale-[0.98] transition-all"
+                    className="h-10 min-w-[104px] whitespace-nowrap rounded-md text-xs font-medium transition-all active:scale-[0.98]"
                   >
                     {countdown > 0 ? `${countdown}s` : "获取验证码"}
                   </Button>
@@ -306,7 +308,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-muted-foreground">密码</label>
-                {mode === "login" && (
+                {effectiveMode === "login" && (
                   <Link
                     href="/reset-password"
                     className="text-xs text-muted-foreground hover:text-primary transition-colors"
@@ -328,7 +330,7 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
             {TURNSTILE_ENABLED && TURNSTILE_SITE_KEY && (
               <div className="flex justify-center pt-1">
                 <Turnstile
-                  key={`${mode}-${resetKey}`}
+                  key={`${effectiveMode}-${resetKey}`}
                   sitekey={TURNSTILE_SITE_KEY}
                   onVerify={(token) => setTurnstileToken(token)}
                   onExpire={() => setTurnstileToken("")}
@@ -343,14 +345,14 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
 
             <Button
               type="submit"
-              className="w-full h-10 rounded-lg font-medium text-sm shadow-2xs active:scale-[0.98] transition-all mt-2"
+              className="mt-2 h-10 w-full rounded-md text-sm font-medium shadow-2xs transition-all active:scale-[0.98]"
               disabled={loading}
             >
               {loading ? (
                 "正在处理..."
               ) : (
                 <span className="inline-flex items-center gap-1.5">
-                  {mode === "login" ? "立即登录" : "完成注册"}
+                  {effectiveMode === "login" ? "立即登录" : "完成注册"}
                   <ArrowRight size={14} />
                 </span>
               )}
@@ -358,8 +360,8 @@ export function AuthPageClient({ initialMode = "login" }: AuthPageClientProps) {
           </form>
 
           {/* 模式切换 */}
-          <div className="mt-6 pt-5 border-t border-border/60 text-center text-xs text-muted-foreground">
-            {mode === "login" ? (
+          <div className="mt-6 border-t border-border-subtle pt-5 text-center text-xs text-muted-foreground">
+            {effectiveMode === "login" ? (
               allowRegistration ? (
                 <p>
                   还没有账户？{" "}

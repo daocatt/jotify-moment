@@ -3,6 +3,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
 import fs from "fs/promises";
+import { readFileSync } from "node:fs";
 import path from "path";
 // Configuration from environment variables
 const BASE_URL = (process.env.JOTIFY_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -109,10 +110,12 @@ async function uploadSingleMedia(input, biz = "moment") {
     }
     return data.media;
 }
+// 版本号单一来源：packages/mcp-server/package.json
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 // Initialize MCP Server
 const server = new Server({
     name: "jotify-moment-mcp",
-    version: "0.2.0",
+    version: pkg.version,
 }, {
     capabilities: {
         tools: {},

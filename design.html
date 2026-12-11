@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh" class="h-full antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计系统 · 组件总览 — Jotify Moment</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <script>
+      try {
+        var t = localStorage.getItem("active-theme") || "feather";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = localStorage.getItem("theme");
+        var d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (m === "dark" || (!m && d)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="min-h-full bg-background text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/design-entry.tsx"></script>
+  </body>
+</html>

@@ -17,6 +17,10 @@ import InitPage from "@/app/init/page";
 import { ResetPasswordClient } from "@/app/reset-password/reset-password-client";
 import { GuestProfileClient } from "@/app/guest-profile/guest-profile-client";
 import { AuthPageClient } from "@/app/auth/auth-page-client";
+import { DesignClient } from "@/app/design/design-client";
+
+// 由 vite.config.ts 的 define 注入：开发构建 true，生产构建 false。
+declare const __DESIGN_GALLERY__: boolean;
 
 interface AppProps {
   initialData?: Record<string, unknown>;
@@ -129,6 +133,8 @@ export function App({ initialData }: AppProps) {
         <Route path="/guest-profile" element={<GuestProfileClient />} />
         <Route path="/login" element={<AuthPageClient initialMode="login" />} />
         <Route path="/register" element={<AuthPageClient initialMode="register" />} />
+        {/* 设计系统总览页：仅开发构建可用，生产构建会被 tree-shake 掉 */}
+        {__DESIGN_GALLERY__ && <Route path="/design" element={<DesignClient />} />}
       </Routes>
       <Toaster position="top-center" richColors closeButton />
     </ThemeProvider>

@@ -18,7 +18,7 @@ export default async function AdminConsolePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F4F4F5] dark:bg-zinc-950 py-10 px-4">
+    <main className="min-h-screen bg-background py-10 px-4">
       <div className="max-w-4xl mx-auto">
         <AdminConsoleClient currentUser={currentUser} />
       </div>

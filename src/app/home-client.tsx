@@ -125,7 +125,7 @@ export function HomeClient({
       <button
         type="button"
         onClick={() => router.push("/pinned")}
-        className="inline-flex items-center gap-4 rounded-xl border border-primary/25 bg-card hover:bg-accent/60 transition-all duration-200 p-3 text-left max-w-[420px] w-full shadow-sm hover:shadow hover:border-primary/40 cursor-pointer"
+        className="inline-flex items-center gap-4 rounded-xl border border-primary/25 bg-card hover:bg-accent/60 transition-all duration-200 p-3 text-left max-w-[420px] w-full shadow-xs hover:shadow-sm hover:border-primary/40 cursor-pointer"
       >
         {/* Images first */}
         {pinnedImages.length > 0 ? (
@@ -162,7 +162,7 @@ export function HomeClient({
 
   if (!profile) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm flex items-center justify-center">
+      <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen flex items-center justify-center sm:mt-6">
         <div className="flex flex-col items-center gap-2 text-muted-foreground">
           <div className="size-5 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin" />
           <span className="text-xs">加载中...</span>

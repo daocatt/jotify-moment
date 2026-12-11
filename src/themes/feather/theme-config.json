@@ -1,0 +1,18 @@
+{
+  "id": "feather",
+  "name": "羽",
+  "author": "jotify",
+  "version": "1.0.0",
+  "description": "极简羽化：无外框、细分隔线、小圆角，让内容自由呼吸",
+  "default": true,
+  "features": {
+    "supportedModes": ["light", "dark", "system"],
+    "showCoverImage": true,
+    "showBio": true,
+    "layout": {
+      "frame": "flat",
+      "dividers": "subtle",
+      "postStyle": "flat"
+    }
+  }
+}

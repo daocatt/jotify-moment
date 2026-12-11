@@ -46,7 +46,7 @@ export function PortfolioDrawer({
     if (products.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-          <div className="size-14 rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-3 shadow-xs">
+          <div className="size-14 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-3 shadow-xs">
             <Rocket size={24} />
           </div>
           <h3 className="text-sm font-medium text-foreground">暂无发布的作品</h3>
@@ -137,7 +137,7 @@ export function PortfolioDrawer({
           visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border/60 sticky top-0 bg-background/85 backdrop-blur-md z-20 shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle sticky top-0 bg-background/85 backdrop-blur-md z-20 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -197,10 +197,10 @@ export function PortfolioDrawer({
       >
         <div
           style={{ transition: "transform 300ms cubic-bezier(0.32,0.72,0,1)", transform: visible ? "translateY(0)" : "translateY(100%)" }}
-          className="w-full max-h-[85vh] bg-card rounded-t-2xl border-t border-border shadow-2xl flex flex-col overflow-hidden"
+          className="w-full max-h-[85vh] bg-card rounded-t-xl border-t border-border shadow-2xl flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border/60 bg-background/90 backdrop-blur-md shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle bg-background/90 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-1.5 min-w-0">
               <Rocket className="size-4 text-orange-500 shrink-0" />
               <span className="font-semibold text-sm text-foreground truncate">

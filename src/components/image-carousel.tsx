@@ -89,7 +89,7 @@ export const ImageCarousel = memo(function ImageCarousel({
       <CarouselIndicators count={images.length} containerRef={containerRef} />
 
       {/* Image Viewport Container */}
-      <div className="relative group rounded-2xl overflow-hidden">
+      <div className="relative group rounded-xl overflow-hidden">
         {/* Desktop Navigation Buttons (Left/Right) */}
         {images.length > 1 && isHovered && (
           <>
@@ -126,7 +126,7 @@ export const ImageCarousel = memo(function ImageCarousel({
         {/* Scrollable Image Track */}
         <div
           ref={containerRef}
-          className="flex gap-2 overflow-x-auto scrollbar-none snap-x snap-mandatory rounded-2xl scroll-smooth"
+          className="flex gap-2 overflow-x-auto scrollbar-none snap-x snap-mandatory rounded-xl scroll-smooth"
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none",
@@ -138,7 +138,7 @@ export const ImageCarousel = memo(function ImageCarousel({
               key={idx}
               onClick={() => onOpenLightbox(imageUrls, idx)}
               onContextMenu={(e) => e.preventDefault()}
-              className="relative shrink-0 snap-start h-[260px] sm:h-[320px] max-w-[85vw] sm:max-w-[420px] min-w-[140px] rounded-xl overflow-hidden bg-muted border border-border/60 cursor-zoom-in group/img transition-transform active:scale-[0.99]"
+              className="relative shrink-0 snap-start h-[260px] sm:h-[320px] max-w-[85vw] sm:max-w-[420px] min-w-[140px] rounded-xl overflow-hidden bg-muted border border-border cursor-zoom-in group/img transition-transform active:scale-[0.99]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

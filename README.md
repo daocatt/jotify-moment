@@ -1,6 +1,8 @@
 # Jotify Moment
 
-一个轻量的日志系统 / A lightweight moment journal.
+极简个人日志 / A minimalist personal journal.
+
+[![version](https://img.shields.io/badge/version-0.0.2-0d9373)](CHANGELOG.md)
 
 ---
 
@@ -14,6 +16,7 @@
 * [VPS 部署](#vps-部署)
 * [主题系统](#主题系统)
 * [自定义域名](#自定义域名)
+* [版本管理](#版本管理)
 * [安全说明](#安全说明)
 
 ---
@@ -22,7 +25,7 @@
 
 ![Jotify Moment 界面预览](docs/screenshot.png)
 
-Jotify Moment 是一个自托管的朋友圈风格日志平台，支持 Markdown 编辑、多媒体发布、Telegram Bot 集成，以及自定义域名绑定。
+Jotify Moment 是一个自托管的极简个人日志平台，支持 Markdown 编辑、多媒体发布、Telegram Bot 集成，以及自定义域名绑定。
 
 ## 技术栈
 
@@ -203,8 +206,23 @@ Jotify Moment 支持自定义主题。主题由 `src/themes/` 目录下的 `them
 
 ### 内置主题
 
-* **默认主题**：支持 light/dark/system 三种模式
-* **微信经典**：仿微信朋友圈风格，仅 light 模式
+| 主题 | id | 说明 | 模式 |
+| :--- | :--- | :--- | :--- |
+| **羽**（默认） | `feather` | 极简留白：无外框、细分隔线、小圆角，让内容自由呼吸 | light / dark / system |
+| **默认主题** | `default` | 经典卡片式时间线，结构清晰、层次分明 | light / dark / system |
+| **微信经典** | `wechat-classic` | 仿微信朋友圈风格，直角、无阴影、强分割线 | light |
+
+### 设计体系
+
+* 设计规范：[`docs/design-system.md`](docs/design-system.md)
+* 主题架构：[`docs/theme-architecture.md`](docs/theme-architecture.md)
+* 实施计划：[`docs/ui-uplift-plan.md`](docs/ui-uplift-plan.md)
+
+**组件总览页**：访问 `/design` 可查看全部设计 token 与组件示例，支持 `?theme=<id>&mode=<light|dark>` 参数，
+用于逐条核对设计细节。该页面也可通过静态入口 `design.html` 独立打开（无需数据库）。
+
+> `/design` 仅存在于开发构建。`npm run dev` 会先执行 `build:dev`（`vite build --mode development`）
+> 以启用该页面；生产 `npm run build` 会将其完全剔除，服务端对 `/design` 返回 404。
 
 ### 创建自定义主题
 
@@ -215,19 +233,27 @@ Jotify Moment 支持自定义主题。主题由 `src/themes/` 目录下的 `them
 {
   "id": "my-theme",
   "name": "My Theme",
+  "description": "一句话描述这个主题的气质",
   "author": "Your Name",
   "version": "1.0.0",
+  "default": false,
   "features": {
     "supportedModes": ["light", "dark", "system"],
     "showCoverImage": true,
-    "showBio": true
+    "showBio": true,
+    "layout": {
+      "frame": "card",
+      "dividers": "subtle",
+      "postStyle": "card"
+    }
   }
 }
 ```
 
-3. 创建 `theme.css`，使用 CSS 变量覆盖默认样式（参考 `src/themes/default/theme.css`）
+3. 创建 `theme.css`，使用 `html[data-theme="my-theme"]` 选择器覆盖 `--theme-*` 契约变量
+   （参考 `src/themes/feather/theme.css`，完整变量清单见 `docs/theme-architecture.md`）
 4. 运行 `npm run themes:scan` 生成主题注册表
-5. 在管理控制台选择主题
+5. 在管理控制台或「个人设置 → 偏好设置」中选择主题
 
 ---
 
@@ -242,6 +268,33 @@ Jotify Moment 支持用户绑定独立域名，配合 Caddy On-Demand TLS 自动
 4. Caddy 通过后端 API 验证域名后自动申请证书
 
 > **OAuth2 认证说明**：自定义域名用户登录时，系统使用 OAuth2 Authorization Code 流程将认证请求重定向到主站。所有自定义域名客户端共享 `BETTER_AUTH_SECRET` 作为 `client_secret`，该密钥仅在服务端 token 交换时使用，不会暴露给浏览器。如果需要为每个域名使用独立的 secret，可以在 `users` 表中增加字段存储。
+
+---
+
+## 版本管理
+
+版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)，**唯一来源**是 `package.json` 的 `version` 字段。
+
+`src/lib/version.ts` 直接读取该字段并导出 `APP_VERSION`，因此：
+
+* 「关于」弹窗底部显示的 `v0.0.2`
+* 后台控制台标题栏的版本徽标
+
+都会自动跟随，无需手动同步。
+
+`packages/mcp-server` 是独立发布的 npm 包，同样从自身 `package.json` 读取版本号
+（MCP `initialize` 握手返回的 `serverInfo.version`），发布时一并修改即可。
+
+发布新版本：
+
+```bash
+# 1. 修改 package.json 的 version
+# 2. 在 CHANGELOG.md 顶部新增条目
+git tag v0.0.2
+git push --tags
+```
+
+完整变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ---
 

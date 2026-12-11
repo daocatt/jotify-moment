@@ -55,7 +55,7 @@ export function UserPinnedClient({
 
   if (!profileUser) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm flex items-center justify-center sm:mt-6 sm:rounded-t-xl">
+      <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen flex items-center justify-center sm:mt-6">
         <div className="flex flex-col items-center gap-2 text-muted-foreground">
           <div className="size-5 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin" />
           <span className="text-xs">加载中...</span>

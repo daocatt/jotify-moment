@@ -17,7 +17,7 @@ export default async function SettingsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F4F4F5] dark:bg-zinc-950 py-8 px-4 sm:px-6">
+    <main className="min-h-screen bg-background py-8 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <SettingsClient user={currentUser} />
       </div>

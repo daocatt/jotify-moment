@@ -39,6 +39,7 @@ import {
 } from "@/app/actions/admin";
 import { THEME_LIST } from "@/lib/theme-resolver";
 import { MIN_PASSWORD_LENGTH } from "@/lib/constants";
+import { APP_VERSION } from "@/lib/version";
 
 import {
   Shield,
@@ -798,7 +799,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 bg-white dark:bg-zinc-900 border border-border rounded-2xl shadow-sm">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card py-32 shadow-xs">
         <Loader2 className="animate-spin text-primary size-8 mb-3" />
         <span className="text-sm text-muted-foreground">正在加载控制台数据...</span>
       </div>
@@ -806,74 +807,72 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
   }
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-border rounded-2xl shadow-sm overflow-hidden flex flex-col">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       {/* Header bar */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+      <div className="flex items-center justify-between border-b border-border-subtle px-6 py-4">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/")}
-            className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2">
             <Shield className="text-primary size-5" />
-            <h1 className="text-lg font-bold text-foreground">系统控制台</h1>
+            <h1 className="text-lg font-bold tracking-[-0.015em] text-foreground">系统控制台</h1>
           </div>
         </div>
-        <span className="text-xs px-2 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-muted-foreground">
-          {currentUser.role === "super_admin" ? "超级管理员" : "管理员"}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-xs bg-muted px-2 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+            v{APP_VERSION}
+          </span>
+          <span className="rounded-xs bg-muted px-2 py-1 text-[11px] font-medium text-muted-foreground">
+            {currentUser.role === "super_admin" ? "超级管理员" : "管理员"}
+          </span>
+        </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
         <div className="px-6 pt-4">
-          <TabsList className="inline-flex h-9 items-center justify-start rounded-lg bg-zinc-100/80 dark:bg-zinc-800/80 p-1 text-muted-foreground gap-1">
+          <TabsList className="h-9 gap-1">
             <TabsTrigger
               value="settings"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <Settings size={13} />
               <span>常规设置</span>
             </TabsTrigger>
             <TabsTrigger
               value="telegram"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <Send size={13} />
               <span>Telegram 集成</span>
             </TabsTrigger>
             <TabsTrigger
               value="resend"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <Mail size={13} />
               <span>Resend 集成</span>
             </TabsTrigger>
             <TabsTrigger
               value="storage"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <Upload size={13} />
               <span>上传配置</span>
             </TabsTrigger>
             <TabsTrigger
               value="users"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <ShieldAlert size={13} />
               <span>用户管理</span>
             </TabsTrigger>
             <TabsTrigger
               value="posts"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <FileText size={13} />
               <span>发帖审核 ({pendingPosts.length})</span>
             </TabsTrigger>
             <TabsTrigger
               value="comments"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-900 data-[state=active]:text-foreground data-[state=active]:shadow-sm gap-1.5"
             >
               <MessageSquare size={13} />
               <span>评论管理</span>
@@ -896,7 +895,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-border pt-4">
+              <div className="flex items-center justify-between border-t border-border-subtle pt-4">
                 <div className="space-y-0.5">
                   <h3 className="text-sm font-semibold">普通用户发帖需要审核</h3>
                   <p className="text-xs text-muted-foreground">开启后，普通用户的发帖需审核后才公开展示</p>
@@ -907,7 +906,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-border pt-4">
+              <div className="flex items-center justify-between border-t border-border-subtle pt-4">
                 <div className="space-y-0.5">
                   <h3 className="text-sm font-semibold">全局默认主题</h3>
                   <p className="text-xs text-muted-foreground">设置全站默认使用的显示主题</p>
@@ -925,7 +924,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between border-t border-border pt-4">
+              <div className="flex items-center justify-between border-t border-border-subtle pt-4">
                 <div className="space-y-0.5">
                   <h3 className="text-sm font-semibold">允许自定义域名</h3>
                   <p className="text-xs text-muted-foreground">开启后，拥有主页的用户可以绑定并使用自己的独立域名访问个人主页</p>
@@ -937,7 +936,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
               </div>
 
               {sysSettings.allow_custom_domains === "true" && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border-subtle pt-4">
                   <div className="space-y-0.5">
                     <h3 className="text-sm font-semibold">自定义域名 CNAME 目标解析地址</h3>
                     <p className="text-xs text-muted-foreground">用户绑定自定义域名时需将 CNAME 记录解析至该地址（默认：to.jotify.me）</p>
@@ -963,7 +962,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </div>
               )}
 
-              <div className="flex items-center justify-between border-t border-border pt-4">
+              <div className="flex items-center justify-between border-t border-border-subtle pt-4">
                 <div className="space-y-0.5">
                   <h3 className="text-sm font-semibold">好友圈</h3>
                   <p className="text-xs text-muted-foreground">开启后，左上角菜单新增“好友圈”入口，展示所有用户的书目录式个人卡片（默认关闭）</p>
@@ -974,7 +973,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-border pt-4">
+              <div className="flex items-center justify-between border-t border-border-subtle pt-4">
                 <div className="space-y-0.5">
                   <h3 className="text-sm font-semibold">站点图标 (Favicon)</h3>
                   <p className="text-xs text-muted-foreground">建议上传正方形图片，用于浏览器标签页图标</p>
@@ -1007,7 +1006,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 <p className="text-xs text-muted-foreground">配置此集成后，用户可以通过机器人发布消息</p>
               </div>
 
-              <div className="grid gap-4 border-t border-border pt-4">
+              <div className="grid gap-4 border-t border-border-subtle pt-4">
                 <div className="grid gap-1.5">
                   <label className="text-xs font-semibold text-muted-foreground">Bot Username (不含 @ 符号)</label>
                   <Input
@@ -1029,7 +1028,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </div>
 
                 {isTgIntegrated && (
-                  <div className="bg-zinc-50 dark:bg-zinc-950 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
+                  <div className="bg-muted/40 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-green-600">● 已成功一键集成</span>
                       <span className="text-xs text-muted-foreground">配置实时生效</span>
@@ -1086,7 +1085,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 <p className="text-xs text-muted-foreground">配置此集成后，系统将自动使用该域名发送注册验证码、通知和密码重置邮件</p>
               </div>
 
-              <div className="grid gap-4 border-t border-border pt-4">
+              <div className="grid gap-4 border-t border-border-subtle pt-4">
                 <div className="grid gap-1.5">
                   <label className="text-xs font-semibold text-muted-foreground">发信域名 (Domain)</label>
                   <Input
@@ -1117,7 +1116,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
 
                 <div className="grid gap-1.5">
                   <label className="text-xs font-semibold text-muted-foreground">发信邮件地址</label>
-                  <div className="flex rounded-md shadow-sm">
+                  <div className="flex rounded-md shadow-xs">
                     <Input
                       placeholder="e.g. no-reply"
                       value={resendFromEmailPrefix}
@@ -1132,7 +1131,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </div>
 
                 {isResendIntegrated && (
-                  <div className="bg-zinc-50 dark:bg-zinc-950 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
+                  <div className="bg-muted/40 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-green-600">● 邮件服务运行中</span>
                       <span className="text-xs text-muted-foreground">实时发信中</span>
@@ -1178,7 +1177,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 <p className="text-xs text-muted-foreground">配置文件上传的存储方式、大小限制和允许的文件类型</p>
               </div>
 
-              <div className="grid gap-4 border-t border-border pt-4">
+              <div className="grid gap-4 border-t border-border-subtle pt-4">
                 <div className="grid gap-1.5">
                   <label className="text-xs font-semibold text-muted-foreground">存储模式</label>
                   <div className="flex gap-3">
@@ -1237,7 +1236,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </div>
 
                 {storageMode === "s3" && (
-                  <div className="space-y-4 border-t border-border pt-4">
+                  <div className="space-y-4 border-t border-border-subtle pt-4">
                     <div className="flex items-center gap-2">
                       <Cloud size={14} className="text-muted-foreground" />
                       <span className="text-xs font-semibold text-muted-foreground">S3 / R2 连接配置</span>
@@ -1305,7 +1304,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 )}
 
                 {storageMode === "s3" && s3AccessKeyId && s3BucketName && (
-                  <div className="bg-zinc-50 dark:bg-zinc-950 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
+                  <div className="bg-muted/40 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-green-600">● 云存储已配置</span>
                       <span className="text-xs text-muted-foreground">配置实时生效</span>
@@ -1320,7 +1319,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 )}
 
                 {storageMode === "local" && (
-                  <div className="bg-zinc-50 dark:bg-zinc-950 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
+                  <div className="bg-muted/40 p-3 rounded-lg border border-border text-xs space-y-2 mt-2 font-mono">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-blue-600">● 本地存储模式</span>
                       <span className="text-xs text-muted-foreground">文件保存到服务器</span>
@@ -1434,7 +1433,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                               href={`/u/${user.slug}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-primary hover:underline font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-1 py-0.2 rounded"
+                              className="text-primary hover:underline font-mono text-[11px] bg-muted px-1 py-0.2 rounded"
                             >
                               /u/{user.slug}
                             </a>
@@ -1453,20 +1452,20 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                                     href={`https://${user.customDomain}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-primary hover:underline font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 px-1 py-0.2 rounded"
+                                    className="text-primary hover:underline font-mono text-[11px] bg-muted px-1 py-0.2 rounded"
                                   >
                                     {user.customDomain}
                                   </a>
                                   {user.customDomainStatus === "approved" ? (
-                                    <span className="text-[10px] px-1.5 py-0.2 rounded font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                    <span className="text-[11px] px-1.5 py-0.2 rounded font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                                       已生效
                                     </span>
                                   ) : user.customDomainStatus === "rejected" ? (
-                                    <span className="text-[10px] px-1.5 py-0.2 rounded font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                                    <span className="text-[11px] px-1.5 py-0.2 rounded font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                                       已驳回
                                     </span>
                                   ) : (
-                                    <span className="text-[10px] px-1.5 py-0.2 rounded font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                    <span className="text-[11px] px-1.5 py-0.2 rounded font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                       待审核
                                     </span>
                                   )}
@@ -1475,14 +1474,14 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                                       <button
                                         type="button"
                                         onClick={() => handleReviewCustomDomain(user.id, "approved")}
-                                        className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
+                                        className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
                                       >
                                         通过
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => handleReviewCustomDomain(user.id, "rejected")}
-                                        className="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white hover:bg-rose-700 transition-colors"
+                                        className="text-[11px] px-1.5 py-0.5 rounded bg-rose-600 text-white hover:bg-rose-700 transition-colors"
                                       >
                                         驳回
                                       </button>
@@ -1492,7 +1491,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                                     <button
                                       type="button"
                                       onClick={() => handleReviewCustomDomain(user.id, "approved")}
-                                      className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors ml-1"
+                                      className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors ml-1"
                                     >
                                       重新通过
                                     </button>
@@ -1597,7 +1596,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                                     className={`shrink-0 text-[11px] font-medium rounded px-1.5 py-0.5 leading-none ${
                                       user.displayPermission
                                         ? "bg-green-500/10 text-green-600"
-                                        : "bg-zinc-500/10 text-zinc-500"
+                                        : "bg-muted text-muted-foreground"
                                     }`}
                                   >
                                     {user.displayPermission ? "已开启" : "已关闭"}
@@ -1614,7 +1613,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                                     className={`shrink-0 text-[11px] font-medium rounded px-1.5 py-0.5 leading-none ${
                                       user.allowCustomDomain
                                         ? "bg-green-500/10 text-green-600"
-                                        : "bg-zinc-500/10 text-zinc-500"
+                                        : "bg-muted text-muted-foreground"
                                     }`}
                                   >
                                     {user.allowCustomDomain ? "已开启" : "已关闭"}
@@ -1664,7 +1663,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                 </>
               )}
 
-              <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs text-muted-foreground">
+              <div className="flex items-center justify-between pt-2 border-t border-border-subtle text-xs text-muted-foreground">
                 <span>已加载 {usersList.length} 位用户{usersHasMore ? " · 下拉或点击加载更多" : " · 已全部加载"}</span>
                 {usersHasMore && (
                   <Button
@@ -1722,7 +1721,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                       {isSuperAdmin && <option value="admin">管理员</option>}
                     </select>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-border/40">
+                  <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
                     <div className="space-y-0.5">
                       <label className="text-xs font-semibold">允许使用自定义域名</label>
                       <p className="text-xs text-muted-foreground">控制此用户是否拥有绑定自定义域名的权限</p>
@@ -1806,7 +1805,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                         {isSuperAdmin && <option value="admin">管理员</option>}
                       </select>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-border/40">
+                    <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
                       <div className="space-y-0.5">
                         <label className="text-xs font-semibold">允许使用自定义域名</label>
                         <p className="text-xs text-muted-foreground">控制此用户是否拥有绑定自定义域名的权限</p>
@@ -1816,7 +1815,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                         onCheckedChange={setEditAllowCustomDomain}
                       />
                     </div>
-                    <div className="space-y-3 pt-2 border-t border-border/40">
+                    <div className="space-y-3 pt-2 border-t border-border-subtle">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-semibold">自定义域名</label>
                         {editCustomDomain && (
@@ -1949,7 +1948,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
                       </div>
                     </div>
 
-                    <div className="bg-zinc-50 dark:bg-zinc-900/50 p-2 rounded border border-border/40 text-xs text-foreground/80 break-all">
+                    <div className="bg-muted/40 p-2 rounded border border-border text-xs text-foreground/80 break-all">
                       {comment.content}
                     </div>
 
@@ -1969,7 +1968,7 @@ export function AdminConsoleClient({ currentUser }: AdminConsoleClientProps) {
 
                 {/* Pagination Controls */}
                 {commentsTotal > 20 && (
-                  <div className="flex items-center justify-between pt-2 border-t border-border/40 text-xs">
+                  <div className="flex items-center justify-between pt-2 border-t border-border-subtle text-xs">
                     <span className="text-muted-foreground">
                       共 {commentsTotal} 条评论，第 {commentsPage} / {Math.ceil(commentsTotal / 20)} 页
                     </span>

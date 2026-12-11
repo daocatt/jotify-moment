@@ -51,7 +51,7 @@ export default function InitPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md bg-card p-6 border border-border shadow-sm">
+      <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-xs">
         <div className="mb-6 space-y-1">
           <h1 className="text-xl font-bold tracking-tight text-foreground">初始化系统</h1>
           <p className="text-xs text-muted-foreground">

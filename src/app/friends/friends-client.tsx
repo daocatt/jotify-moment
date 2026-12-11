@@ -87,7 +87,7 @@ export function FriendsClient({
       showBackButton
       showPostEditor="never"
     >
-      <div className="divide-y divide-border/60">
+      <div className="app-divide-y">
         <div className="px-4 pt-4 pb-2 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-foreground">好友圈</h2>
           <span className="text-xs text-muted-foreground">共 {friends.length} 位好友</span>

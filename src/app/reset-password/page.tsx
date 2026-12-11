@@ -11,7 +11,7 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex flex-col items-center justify-center p-4">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
           <Loader2 className="animate-spin text-primary size-8" />
         </div>
       }

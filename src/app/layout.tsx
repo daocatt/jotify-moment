@@ -76,7 +76,7 @@ export default async function RootLayout({
         {/* SECURITY: hardcoded theme-switching script only — no user input ever interpolated. Do NOT add dynamic values here. */}
         <script
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("active-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}` }}
+          dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("active-theme")||"feather";document.documentElement.setAttribute("data-theme",t)}catch(e){}` }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground relative">

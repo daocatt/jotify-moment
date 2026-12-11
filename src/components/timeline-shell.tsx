@@ -17,12 +17,12 @@ import { MomentDetailSheet } from "@/components/moment-detail-sheet";
 import { PortfolioDrawer } from "@/components/portfolio-drawer";
 import { getPublicSettingsAction } from "@/app/actions/admin";
 import { searchPostsAction, type PostSearchResult } from "@/app/actions/posts";
-import { resolveThemeConfig } from "@/lib/theme-resolver";
+import { resolveThemeConfig, DEFAULT_THEME_ID } from "@/lib/theme-resolver";
 import { useOAuthCallback } from "@/lib/use-oauth-callback";
 import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 import { zhCN } from "date-fns/locale";
-import { LogOut, Shield, Moon, Sun, ArrowLeft, Pen, Link, CircleUserRound, Info, Globe, ChevronDown, Users, Search, X, Loader2, Rocket } from "lucide-react";
+import { LogOut, LogIn, UserPlus, MoreHorizontal, Shield, Moon, Sun, ArrowLeft, Pen, Link, CircleUserRound, Info, Globe, ChevronDown, Users, Search, X, Loader2, Rocket } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
@@ -470,7 +470,7 @@ export function TimelineShell({
     setSavedThemeId(localStorage.getItem("active-theme"));
   }, []);
 
-  const activeThemeId = profileUser?.theme || sysSettings?.global_theme || savedThemeId || "default";
+  const activeThemeId = profileUser?.theme || sysSettings?.global_theme || savedThemeId || DEFAULT_THEME_ID;
   const resolvedTheme = useMemo(() => resolveThemeConfig(activeThemeId), [activeThemeId]);
 
   const themeReady = !!(profileUser?.theme || sysSettings?.global_theme || savedThemeId || sysSettings !== null);
@@ -741,7 +741,7 @@ export function TimelineShell({
     coverStyle ? "backdrop-blur-sm" : ""
   }`;
   // Shared icon-button style for icon-only header controls — 32px rounded-lg square, 16px icon.
-  const iconBtnClass = `size-8 min-h-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+  const iconBtnClass = `inline-flex size-8 min-h-0 shrink-0 items-center justify-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
     coverStyle
       ? "text-white hover:bg-white/20 hover:text-white bg-black/25 backdrop-blur-sm border border-white/10"
       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -759,7 +759,7 @@ export function TimelineShell({
         }`}
       >
         <main
-          className={`w-full max-w-xl bg-card min-h-screen border-x border-border shadow-sm flex flex-col relative sm:mt-6 sm:rounded-t-xl sm:border-t sm:overflow-visible shrink-0 ${
+          className={`app-frame w-full max-w-[var(--theme-content-max-width)] min-h-screen flex flex-col relative sm:mt-6 sm:overflow-visible shrink-0 ${
             portfolioOpen ? "" : "mx-auto"
           }`}
           // The details panel is fixed to the viewport, so the column slides out
@@ -808,8 +808,8 @@ export function TimelineShell({
             </Button>
 
             {searchOpen && (
-              <div className={`absolute left-0 top-10 z-40 w-72 sm:w-80 border border-border bg-popover shadow-lg ${coverStyle ? "bg-popover/95 backdrop-blur-md" : ""}`}>
-                <div className="p-2.5 border-b border-border/60">
+              <div className={`absolute left-0 top-10 z-40 w-72 sm:w-80 rounded-lg border border-border bg-popover shadow-md ${coverStyle ? "bg-popover/95 backdrop-blur-md" : ""}`}>
+                <div className="p-2.5 border-b border-border-subtle">
                   <div className="relative">
                     <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                     <input
@@ -818,7 +818,7 @@ export function TimelineShell({
                       value={searchKeyword}
                       onChange={(e) => setSearchKeyword(e.target.value)}
                       placeholder="搜索发布的图文…"
-                      className="w-full h-9 rounded-md border border-input/80 bg-background/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] pl-8 pr-8 text-sm outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring transition-all dark:bg-zinc-900/50 dark:border-zinc-800"
+                      className="w-full h-9 rounded-md border border-input bg-background shadow-xs pl-8 pr-8 text-sm outline-none focus:ring-2 focus:ring-ring/25 focus:border-ring transition-all dark:bg-input/20 dark:border-border"
                     />
                     {searching && searchKeyword.trim() && <Loader2 size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground animate-spin" />}
                   </div>
@@ -846,7 +846,7 @@ export function TimelineShell({
                           router.push(`/mo/${item.id}`);
                         }
                       }}
-                      className="w-full text-left px-3 py-2.5 border-b border-border/40 last:border-b-0 hover:bg-muted/60 transition-colors"
+                      className="app-hover w-full text-left px-3 py-2.5 border-b border-border-subtle last:border-b-0"
                     >
                       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-1">
                         <span className="font-medium text-foreground">{item.authorName}</span>
@@ -871,7 +871,7 @@ export function TimelineShell({
             : "opacity-0 -translate-y-1.5 pointer-events-none"
         }`}
       >
-        <div className={`flex items-center justify-between px-3.5 h-9 bg-background/85 border-b border-border/50 shadow-xs ${showStickyBar ? "backdrop-blur-md" : ""}`}>
+        <div className={`flex items-center justify-between px-3.5 h-9 bg-background/85 border-b border-border-subtle shadow-xs ${showStickyBar ? "backdrop-blur-md" : ""}`}>
           <span className="font-medium text-xs sm:text-[13px] text-foreground truncate">
             {profileUser.name}
           </span>
@@ -920,84 +920,96 @@ export function TimelineShell({
 
       {/* Top-right: functional menu (aligned with the top-left controls) */}
       <div className={`absolute top-4 right-4 z-20 flex items-center gap-2 ${themeReady && !resolvedTheme.features.showCoverImage ? "top-2" : ""}`}>
-        {showThemeToggle && (
-          <Button variant="ghost" size="icon" onClick={() => setTheme(isDark ? "light" : "dark")} className={iconBtnClass} title="切换主题">
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          </Button>
+        {/* Primary action stays visible: publish */}
+        {currentUser && renderEditor && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  className={`${editorOpen ? menuBtnActiveClass : menuBtnClass} font-medium`}
+                  aria-label="发布动态或作品"
+                >
+                  <Pen size={13} /> 发布 <ChevronDown size={11} className="opacity-70" />
+                </button>
+              }
+            />
+            <DropdownMenuContent align="end" className="min-w-44 p-1.5 shadow-lg">
+              <DropdownMenuItem
+                onClick={toggleEditor}
+                className="flex items-center gap-2.5 py-2 px-2.5 text-xs cursor-pointer rounded-md"
+              >
+                <div className="size-6 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Pen size={12} />
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">
+                    {editorOpen ? "收起发布区域" : "发布日常动态"}
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {editorOpen ? "关闭当前的动态编辑框" : "记录想法、图文与生活"}
+                  </div>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setProductModalOpen(true)}
+                className="flex items-center gap-2.5 py-2 px-2.5 text-xs cursor-pointer rounded-md"
+              >
+                <div className="size-6 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+                  <Rocket size={12} />
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">发布作品</div>
+                  <div className="text-xs text-muted-foreground">在 moments 分享你的作品</div>
+                </div>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
-        <Button variant="ghost" size="icon" onClick={() => setAboutOpen(true)} className={iconBtnClass} title="关于">
-          <Info size={16} />
-        </Button>
 
-        {!currentUser && (
-          <>
-            <button type="button" onClick={handleLoginClick} className={menuBtnClass}>
-              登录
-            </button>
-            {sysSettings && sysSettings.allow_registration !== "false" && (
-              <button type="button" onClick={handleRegisterClick} className={menuBtnClass}>
-                注册
+        {/* Everything else collapses into a single icon menu */}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <button type="button" className={iconBtnClass} aria-label="菜单" title="菜单">
+                <MoreHorizontal size={16} />
               </button>
+            }
+          />
+          <DropdownMenuContent align="end" className="min-w-44 p-1.5">
+            {showThemeToggle && (
+              <DropdownMenuItem
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                className="whitespace-nowrap text-xs"
+              >
+                {isDark ? <Sun size={13} /> : <Moon size={13} />}
+                切换为{isDark ? "浅色" : "深色"}
+              </DropdownMenuItem>
             )}
-          </>
-        )}
+            <DropdownMenuItem
+              onClick={() => setAboutOpen(true)}
+              className="whitespace-nowrap text-xs"
+            >
+              <Info size={13} /> 关于
+            </DropdownMenuItem>
 
-        {currentUser && (
-          <>
-            {renderEditor && (
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  render={
-                    <button
-                      type="button"
-                      className={`${editorOpen ? menuBtnActiveClass : menuBtnClass} font-medium`}
-                      aria-label="发布动态或作品"
-                    >
-                      <Pen size={13} /> 发布 <ChevronDown size={11} className="opacity-70" />
-                    </button>
-                  }
-                />
-                <DropdownMenuContent align="end" className="min-w-44 p-1.5 shadow-lg">
-                  <DropdownMenuItem
-                    onClick={toggleEditor}
-                    className="flex items-center gap-2.5 py-2 px-2.5 text-xs cursor-pointer rounded-md"
-                  >
-                    <div className="size-6 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <Pen size={12} />
-                    </div>
-                    <div>
-                      <div className="font-medium text-foreground">
-                        {editorOpen ? "收起发布区域" : "发布日常动态"}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {editorOpen ? "关闭当前的动态编辑框" : "记录想法、图文与生活"}
-                      </div>
-                    </div>
+            {!currentUser && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLoginClick} className="whitespace-nowrap text-xs">
+                  <LogIn size={13} /> 登录
+                </DropdownMenuItem>
+                {sysSettings && sysSettings.allow_registration !== "false" && (
+                  <DropdownMenuItem onClick={handleRegisterClick} className="whitespace-nowrap text-xs">
+                    <UserPlus size={13} /> 注册
                   </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => setProductModalOpen(true)}
-                    className="flex items-center gap-2.5 py-2 px-2.5 text-xs cursor-pointer rounded-md"
-                  >
-                    <div className="size-6 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
-                      <Rocket size={12} />
-                    </div>
-                    <div>
-                      <div className="font-medium text-foreground">发布作品</div>
-                      <div className="text-xs text-muted-foreground">在 moments 分享你的作品</div>
-                    </div>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                )}
+              </>
             )}
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <button type="button" className={menuBtnClass} aria-label="更多操作">
-                    更多 <ChevronDown size={13} />
-                  </button>
-                }
-              />
-              <DropdownMenuContent align="end" className="min-w-36">
+
+            {currentUser && (
+              <>
+                <DropdownMenuSeparator />
                 {(currentUser.role === "guest" || currentUser.slug) && (
                   <DropdownMenuItem onClick={goToMyHome} className="whitespace-nowrap text-xs">
                     <CircleUserRound size={13} /> 我的
@@ -1022,10 +1034,10 @@ export function TimelineShell({
                 <DropdownMenuItem onClick={handleLogout} variant="destructive" className="whitespace-nowrap text-xs">
                   <LogOut size={13} /> 登出
                 </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </>
-        )}
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* Cover Photo Banner / Minimal Header */}
@@ -1224,7 +1236,7 @@ export function TimelineShell({
         </div>
       ) : (
         /* Minimal layout if cover is hidden (like WeChat, where avatar & name is placed inside a clean header) */
-        <div ref={headerSentinelRef} className="w-full pt-16 px-4 pb-4 flex justify-between items-end border-b border-border bg-card">
+        <div ref={headerSentinelRef} className="w-full pt-16 px-4 pb-4 flex justify-between items-end border-b border-border-subtle bg-card">
           <div className="space-y-1.5 text-left flex-1 min-w-0 pr-4">
             <h2 className="font-bold text-xl text-foreground leading-tight truncate">
               {profileUser.name}
@@ -1240,7 +1252,7 @@ export function TimelineShell({
                   className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-xs font-medium select-none outline-none transition-all cursor-pointer border ${
                     portfolioOpen
                       ? "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/30"
-                      : "bg-muted/60 hover:bg-muted text-foreground border-border/80"
+                      : "border-border bg-muted/60 text-foreground hover:bg-muted"
                   }`}
                 >
                   <Rocket size={12} className="text-orange-500" />
@@ -1295,7 +1307,7 @@ export function TimelineShell({
       )}
 
       {renderEditor && currentUser && editorOpen && (
-        <div id="post-editor" className="px-4 py-3 border-b border-border/60 scroll-mt-16">
+        <div id="post-editor" className="px-4 py-3 border-b border-border-subtle scroll-mt-16">
           <PostEditor
             onSuccess={(post) => {
               setEditorOpen(false);
@@ -1315,7 +1327,7 @@ export function TimelineShell({
       {children ? (
         <div className="flex-1 pb-56">{children}</div>
       ) : (
-      <div className="flex-1 divide-y divide-border/60 pb-40">
+      <div className="app-divide-y flex-1 pb-40">
         {hidden ? (
           <div className="flex flex-col items-center justify-center gap-2 py-20 text-muted-foreground">
             <span className="text-sm">本帐号已悄悄隐身</span>
@@ -1324,7 +1336,7 @@ export function TimelineShell({
           <MomentSkeleton count={4} />
         ) : posts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-            <div className="size-14 rounded-2xl bg-muted/60 border border-border/60 flex items-center justify-center text-muted-foreground mb-3.5 shadow-xs">
+            <div className="size-14 rounded-lg bg-muted/60 border border-border-subtle flex items-center justify-center text-muted-foreground mb-3.5 shadow-xs">
               <Pen className="size-6 text-muted-foreground/70" strokeWidth={1.75} />
             </div>
             <h3 className="text-sm font-medium text-foreground">时间线上空空如也</h3>
@@ -1357,7 +1369,7 @@ export function TimelineShell({
                 <MomentSkeleton count={3} />
               </div>
             )}
-            <div className="t-skel-content divide-y divide-border/60">
+            <div className="t-skel-content app-divide-y">
               {posts.map((post) => (
                 <MomentPost
                   key={post.id}
@@ -1502,12 +1514,9 @@ export function TimelineShell({
         <DialogContent className="sm:max-w-xs">
           <DialogHeader className="items-center text-center">
             <DialogTitle className="text-xl">Jotify Moment</DialogTitle>
-            <DialogDescription className="text-sm">轻日志 轻生活</DialogDescription>
+            <DialogDescription className="text-sm">极简个人日志</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center gap-2 pt-2 text-center">
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Jotify Moment 是一个极简的个人生活与动态记录平台。
-            </p>
             <span className="text-[11px] text-muted-foreground/60">v{APP_VERSION}</span>
             <a
               href="https://jotify.me"

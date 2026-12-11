@@ -1,0 +1,100 @@
+/* ============================================================================
+ * Theme: feather / 羽 — 极简羽化
+ * ----------------------------------------------------------------------------
+ * Design intent
+ *   · 彻底移除主列外框 border，内容与页面融为一体
+ *   · 条目之间只用 1px 极浅分割线（--theme-divider-color）
+ *   · 统一小圆角（控件 6px / 卡片 8px / 浮层 10px）
+ *   · 适中阴影：静止态几乎无阴影，浮层才抬起
+ *   · 单一强调色 #0d9373（dark: #34d399）
+ *
+ * Contract: docs/theme-architecture.md §3
+ * ========================================================================== */
+
+html[data-theme="feather"] {
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --theme-font-sans: var(--font-geist-sans);
+  --theme-line-height: 1.65;
+  --theme-font-size-base: 15px;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
+  --theme-bg-app: #fafafa;
+  --theme-bg-card: #ffffff;
+  --theme-bg-elevated: #ffffff;
+  --theme-bg-subtle: #f6f6f6;
+  --theme-bg-hover: rgba(17, 17, 17, 0.025);
+
+  /* ── Borders & dividers ─────────────────────────────────────────────── */
+  --theme-border-color: #e8e8e8;
+  --theme-border-subtle: #efefef;
+  --theme-divider-color: #f0f0f0; /* lighter than border — the feather signature */
+  --theme-divider-width: 1px;
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --theme-text-primary: #111111;
+  --theme-text-secondary: #6b7280;
+  --theme-text-tertiary: #9ca3af;
+
+  /* ── Accent ─────────────────────────────────────────────────────────── */
+  --theme-color-primary: #111111;
+  --theme-color-primary-foreground: #ffffff;
+  --theme-color-accent: #0d9373;
+  --theme-color-accent-subtle: rgba(13, 147, 115, 0.08);
+  --theme-color-link: #0d9373;
+
+  /* ── Radius (small-radius system) ───────────────────────────────────── */
+  --theme-radius-xs: 3px;
+  --theme-radius-sm: 4px;
+  --theme-radius-md: 6px;
+  --theme-radius-lg: 8px;
+  --theme-radius-xl: 10px;
+  --theme-radius-2xl: 12px;
+  --theme-radius-card: 8px;
+  --theme-radius-avatar: 9999px;
+
+  /* ── Shadow (moderate) ──────────────────────────────────────────────── */
+  --theme-shadow-2xs: 0 1px 1px rgba(17, 17, 17, 0.03);
+  --theme-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --theme-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.03);
+  --theme-shadow-md: 0 4px 12px rgba(17, 17, 17, 0.07), 0 1px 3px rgba(17, 17, 17, 0.04);
+  --theme-shadow-lg: 0 12px 32px rgba(17, 17, 17, 0.1), 0 4px 10px rgba(17, 17, 17, 0.04);
+  --theme-shadow-xl: 0 24px 56px rgba(17, 17, 17, 0.14), 0 8px 20px rgba(17, 17, 17, 0.05);
+  --theme-card-shadow: none;
+
+  /* ── Layout: borderless, divider-driven ─────────────────────────────── */
+  --theme-card-padding: 16px;
+  --theme-content-max-width: 36rem;
+  --theme-frame-border-width: 0px; /* ← no outer frame */
+  --theme-frame-radius: 0px;
+  --theme-frame-shadow: none;
+}
+
+html[data-theme="feather"].dark {
+  --theme-bg-app: #0a0a0a;
+  --theme-bg-card: #101010;
+  --theme-bg-elevated: #161616;
+  --theme-bg-subtle: #1a1a1a;
+  --theme-bg-hover: rgba(255, 255, 255, 0.04);
+
+  --theme-border-color: #262626;
+  --theme-border-subtle: #1f1f1f;
+  --theme-divider-color: #1c1c1c;
+
+  --theme-text-primary: #f5f5f5;
+  --theme-text-secondary: #a1a1a1;
+  --theme-text-tertiary: #737373;
+
+  --theme-color-primary: #f5f5f5;
+  --theme-color-primary-foreground: #101010;
+  --theme-color-accent: #34d399;
+  --theme-color-accent-subtle: rgba(52, 211, 153, 0.12);
+  --theme-color-link: #34d399;
+
+  --theme-shadow-2xs: 0 1px 1px rgba(0, 0, 0, 0.24);
+  --theme-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --theme-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --theme-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --theme-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+  --theme-shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+  --theme-card-shadow: none;
+}

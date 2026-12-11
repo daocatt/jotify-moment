@@ -1,26 +1,66 @@
-[data-theme="wechat-classic"] {
-  /* WeChat standard font styling: native system UI fonts, CJK resolved explicitly.
-     No trailing generic — body-level fallbacks remain reachable. */
+/* ============================================================================
+ * Theme: wechat-classic — 微信朋友圈复刻
+ * Contract: docs/theme-architecture.md §3
+ * Light-only: `supportedModes: ["light"]` forces light mode at runtime.
+ * ========================================================================== */
+
+html[data-theme="wechat-classic"] {
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  /* Native system UI fonts, CJK resolved explicitly. No trailing generic —
+     body-level fallbacks must stay reachable. */
   --theme-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans SC", "Helvetica Neue", Arial;
   --theme-line-height: 1.625;
+  --theme-font-size-base: 15px;
 
-  /* Straight angles, tight padding, no shadows */
-  --theme-radius-card: 0px;
-  --theme-radius-avatar: 4px; /* WeChat square avatar is slightly rounded by 4px */
-  --theme-card-padding: 12px;
-  --theme-card-shadow: none;
-
-  /* Classic grey background, white cards, zinc border line */
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
   --theme-bg-app: #f7f7f7;
   --theme-bg-card: #ffffff;
-  --theme-border-color: #ededed;
+  --theme-bg-elevated: #ffffff;
+  --theme-bg-subtle: #f2f2f2;
+  --theme-bg-hover: rgba(0, 0, 0, 0.02);
 
-  /* WeChat text coloring */
+  /* ── Borders & dividers (strong, WeChat-style) ──────────────────────── */
+  --theme-border-color: #ededed;
+  --theme-border-subtle: #ededed;
+  --theme-divider-color: #ededed;
+  --theme-divider-width: 1px;
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
   --theme-text-primary: #191919;
   --theme-text-secondary: #7f7f7f;
+  --theme-text-tertiary: #a0a0a0;
 
-  /* Classic WeChat Green for primary highlight, blue for nickname link */
+  /* ── Accent ─────────────────────────────────────────────────────────── */
   --theme-color-primary: #07c160;
+  --theme-color-primary-foreground: #ffffff;
+  --theme-color-accent: #07c160;
+  --theme-color-accent-subtle: rgba(7, 193, 96, 0.08);
   --theme-color-link: #576b95;
+
+  /* ── Radius: straight angles ────────────────────────────────────────── */
+  --theme-radius-xs: 0px;
+  --theme-radius-sm: 0px;
+  --theme-radius-md: 0px;
+  --theme-radius-lg: 0px;
+  --theme-radius-xl: 0px;
+  --theme-radius-2xl: 0px;
+  --theme-radius-card: 0px;
+  --theme-radius-avatar: 4px; /* WeChat square avatar is slightly rounded by 4px */
+
+  /* ── Shadow: none ───────────────────────────────────────────────────── */
+  --theme-shadow-2xs: none;
+  --theme-shadow-xs: none;
+  --theme-shadow-sm: none;
+  --theme-shadow-md: none;
+  --theme-shadow-lg: none;
+  --theme-shadow-xl: none;
+  --theme-card-shadow: none;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --theme-card-padding: 12px;
+  --theme-content-max-width: 36rem;
+  --theme-frame-border-width: 1px;
+  --theme-frame-radius: 0px;
+  --theme-frame-shadow: none;
 }

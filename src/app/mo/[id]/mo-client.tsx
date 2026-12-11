@@ -130,8 +130,8 @@ export function MoClient({ id, isCustomDomain = false, mainHost, initialPost, in
 
   if (loading && !post) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-xs sm:mt-6 sm:rounded-t-xl overflow-hidden">
-        <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border p-3 flex items-center justify-between">
+      <main className="app-frame flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] min-h-screen overflow-hidden sm:mt-6">
+        <div className="sticky top-0 z-30 bg-background backdrop-blur-md border-b border-border-subtle p-3 flex items-center justify-between">
           <Button variant="ghost" size="sm" onClick={() => router.push("/")} className="gap-1.5 text-xs text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> 返回动态
           </Button>
@@ -143,7 +143,7 @@ export function MoClient({ id, isCustomDomain = false, mainHost, initialPost, in
 
   if (error || !post) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm flex flex-col items-center justify-center gap-3 sm:mt-6 sm:rounded-t-xl p-4">
+      <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen flex flex-col items-center justify-center gap-3 sm:mt-6 p-4">
         <p className="text-sm text-muted-foreground">{error || "加载失败，日志可能已被删除"}</p>
         <Button size="sm" variant="outline" onClick={() => router.push("/")}>返回首页</Button>
       </main>
@@ -151,15 +151,15 @@ export function MoClient({ id, isCustomDomain = false, mainHost, initialPost, in
   }
 
   return (
-    <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm sm:mt-6 sm:rounded-t-xl flex flex-col">
+    <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen sm:mt-6 flex flex-col">
       {/* Header Bar */}
-      <div className="flex items-center gap-4 px-4 py-3 border-b border-border/60 sticky top-0 bg-background/80 backdrop-blur-md z-20">
+      <div className="flex items-center gap-4 px-4 py-3 border-b border-border-subtle sticky top-0 bg-background backdrop-blur-md z-20">
         <button
           type="button"
           onClick={handleBack}
           aria-label="返回"
           title="返回"
-          className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+          className="rounded-md p-1 hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
         >
           <ArrowLeft size={18} />
         </button>
@@ -167,7 +167,7 @@ export function MoClient({ id, isCustomDomain = false, mainHost, initialPost, in
       </div>
 
       {/* Moment Content */}
-      <div className="flex-1 divide-y divide-border/60 pb-20">
+      <div className="app-divide-y flex-1 pb-20">
         <MomentPost
           post={post}
           currentUser={currentUser}

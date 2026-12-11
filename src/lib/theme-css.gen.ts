@@ -2,4 +2,5 @@
 // Re-run: node scripts/scan-themes.js
 
 import "@/themes/default/theme.css";
+import "@/themes/feather/theme.css";
 import "@/themes/wechat-classic/theme.css";

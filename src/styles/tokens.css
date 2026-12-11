@@ -1,0 +1,167 @@
+/* ============================================================================
+ * Jotify Design System — Token Foundation
+ * ----------------------------------------------------------------------------
+ * Layer 0  Primitive scales   (--j-*)      raw values, never themed
+ * Layer 1  Theme contract     (--theme-*)  defaults; themes override these
+ *
+ * Themes live in src/themes/<id>/theme.css and MUST use `html[data-theme="<id>"]`
+ * so they outrank the `:root` defaults below regardless of bundle order.
+ *
+ * See docs/design-system.md and docs/theme-architecture.md
+ * ========================================================================== */
+
+:root {
+  /* ── Layer 0 · Radius scale (small-radius system) ─────────────────────── */
+  --j-radius-xs: 3px;
+  --j-radius-sm: 4px;
+  --j-radius-md: 6px;
+  --j-radius-lg: 8px;
+  --j-radius-xl: 10px;
+  --j-radius-2xl: 12px;
+  --j-radius-full: 9999px;
+
+  /* ── Layer 0 · Spacing scale (4px grid) ───────────────────────────────── */
+  --j-space-1: 4px;
+  --j-space-2: 8px;
+  --j-space-3: 12px;
+  --j-space-4: 16px;
+  --j-space-5: 20px;
+  --j-space-6: 24px;
+  --j-space-8: 32px;
+
+  /* ── Layer 0 · Neutral palette ────────────────────────────────────────── */
+  --j-gray-0: #ffffff;
+  --j-gray-25: #fcfcfc;
+  --j-gray-50: #fafafa;
+  --j-gray-75: #f6f6f6;
+  --j-gray-100: #f2f2f2;
+  --j-gray-150: #ededed;
+  --j-gray-200: #e8e8e8;
+  --j-gray-300: #d9d9d9;
+  --j-gray-400: #b3b3b3;
+  --j-gray-500: #9ca3af;
+  --j-gray-600: #6b7280;
+  --j-gray-700: #4b5563;
+  --j-gray-800: #262626;
+  --j-gray-850: #1c1c1c;
+  --j-gray-900: #161616;
+  --j-gray-950: #101010;
+  --j-gray-975: #0a0a0a;
+  --j-gray-1000: #000000;
+
+  /* ── Layer 0 · Brand accent (Mintlify-inspired green) ─────────────────── */
+  --j-accent-500: #0d9373;
+  --j-accent-400: #34d399;
+  --j-accent-subtle-light: rgba(13, 147, 115, 0.08);
+  --j-accent-subtle-dark: rgba(52, 211, 153, 0.12);
+
+  /* ── Layer 0 · Shadow scale (moderate) ────────────────────────────────── */
+  --j-shadow-2xs: 0 1px 1px rgba(17, 17, 17, 0.03);
+  --j-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --j-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06), 0 1px 2px rgba(17, 17, 17, 0.03);
+  --j-shadow-md: 0 4px 12px rgba(17, 17, 17, 0.07), 0 1px 3px rgba(17, 17, 17, 0.04);
+  --j-shadow-lg: 0 12px 32px rgba(17, 17, 17, 0.1), 0 4px 10px rgba(17, 17, 17, 0.04);
+  --j-shadow-xl: 0 24px 56px rgba(17, 17, 17, 0.14), 0 8px 20px rgba(17, 17, 17, 0.05);
+
+  --j-shadow-2xs-dark: 0 1px 1px rgba(0, 0, 0, 0.24);
+  --j-shadow-xs-dark: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --j-shadow-sm-dark: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --j-shadow-md-dark: 0 4px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --j-shadow-lg-dark: 0 12px 32px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+  --j-shadow-xl-dark: 0 24px 56px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+
+  /* ==========================================================================
+   * Layer 1 · Theme contract — LIGHT baseline
+   * Themes override any subset of these under html[data-theme="<id>"].
+   * ======================================================================== */
+
+  /* Typography */
+  --theme-font-sans: var(--font-geist-sans);
+  --theme-line-height: 1.65;
+  --theme-font-size-base: 15px;
+
+  /* Surfaces */
+  --theme-bg-app: var(--j-gray-50);
+  --theme-bg-card: var(--j-gray-0);
+  --theme-bg-elevated: var(--j-gray-0);
+  --theme-bg-subtle: var(--j-gray-75);
+  --theme-bg-hover: rgba(17, 17, 17, 0.025);
+
+  /* Borders & dividers */
+  --theme-border-color: var(--j-gray-200);
+  --theme-border-subtle: var(--j-gray-150);
+  --theme-divider-color: #f0f0f0;
+  --theme-divider-width: 1px;
+
+  /* Text */
+  --theme-text-primary: #111111;
+  --theme-text-secondary: var(--j-gray-600);
+  --theme-text-tertiary: var(--j-gray-500);
+
+  /* Accent */
+  --theme-color-primary: #111111;
+  --theme-color-primary-foreground: var(--j-gray-0);
+  --theme-color-accent: var(--j-accent-500);
+  --theme-color-accent-subtle: var(--j-accent-subtle-light);
+  --theme-color-link: var(--j-accent-500);
+
+  /* Radius */
+  --theme-radius-xs: var(--j-radius-xs);
+  --theme-radius-sm: var(--j-radius-sm);
+  --theme-radius-md: var(--j-radius-md);
+  --theme-radius-lg: var(--j-radius-lg);
+  --theme-radius-xl: var(--j-radius-xl);
+  --theme-radius-2xl: var(--j-radius-2xl);
+  --theme-radius-card: var(--j-radius-lg);
+  --theme-radius-avatar: var(--j-radius-full);
+
+  /* Shadow */
+  --theme-shadow-2xs: var(--j-shadow-2xs);
+  --theme-shadow-xs: var(--j-shadow-xs);
+  --theme-shadow-sm: var(--j-shadow-sm);
+  --theme-shadow-md: var(--j-shadow-md);
+  --theme-shadow-lg: var(--j-shadow-lg);
+  --theme-shadow-xl: var(--j-shadow-xl);
+  --theme-card-shadow: var(--j-shadow-xs);
+
+  /* Layout */
+  --theme-card-padding: var(--j-space-4);
+  --theme-content-max-width: 36rem;
+  --theme-frame-border-width: 1px;
+  --theme-frame-radius: var(--j-radius-xl);
+  --theme-frame-shadow: var(--j-shadow-sm);
+}
+
+/* ==========================================================================
+ * Layer 1 · Theme contract — DARK baseline
+ * ======================================================================== */
+.dark {
+  --theme-bg-app: var(--j-gray-975);
+  --theme-bg-card: var(--j-gray-950);
+  --theme-bg-elevated: var(--j-gray-900);
+  --theme-bg-subtle: #1a1a1a;
+  --theme-bg-hover: rgba(255, 255, 255, 0.04);
+
+  --theme-border-color: var(--j-gray-800);
+  --theme-border-subtle: #1f1f1f;
+  --theme-divider-color: var(--j-gray-850);
+  --theme-divider-width: 1px;
+
+  --theme-text-primary: #f5f5f5;
+  --theme-text-secondary: #a1a1a1;
+  --theme-text-tertiary: #737373;
+
+  --theme-color-primary: #f5f5f5;
+  --theme-color-primary-foreground: var(--j-gray-950);
+  --theme-color-accent: var(--j-accent-400);
+  --theme-color-accent-subtle: var(--j-accent-subtle-dark);
+  --theme-color-link: var(--j-accent-400);
+
+  --theme-shadow-2xs: var(--j-shadow-2xs-dark);
+  --theme-shadow-xs: var(--j-shadow-xs-dark);
+  --theme-shadow-sm: var(--j-shadow-sm-dark);
+  --theme-shadow-md: var(--j-shadow-md-dark);
+  --theme-shadow-lg: var(--j-shadow-lg-dark);
+  --theme-shadow-xl: var(--j-shadow-xl-dark);
+  --theme-card-shadow: var(--j-shadow-xs-dark);
+}

@@ -1,15 +1,17 @@
 {
   "name": "jotify-moment",
-  "version": "0.1.0",
+  "version": "0.0.2",
   "engines": {
     "node": ">=24.24.0"
   },
   "private": true,
   "scripts": {
-    "predev": "node scripts/scan-themes.js",
-    "dev": "tsx watch src/server.ts",
+    "predev": "node scripts/scan-themes.js && npm run build:dev",
+    "dev": "tsx watch --env-file-if-exists=.env --exclude dist --exclude .next src/server.ts",
+    "build:dev": "vite build --mode development && vite build --ssr --mode development",
     "prebuild": "node scripts/scan-themes.js",
     "build": "vite build && vite build --ssr && node scripts/build-server.mjs",
+    "design:build": "BUILD_DESIGN=1 vite build",
     "start": "node dist/server.mjs",
     "themes:scan": "node scripts/scan-themes.js",
     "lint": "eslint",

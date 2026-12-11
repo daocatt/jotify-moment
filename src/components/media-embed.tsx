@@ -126,7 +126,7 @@ export function MediaEmbed({ embedType, embedId, embedMeta }: MediaEmbedProps) {
             />
           </div>
         ) : (
-          <div className="shrink-0 w-12 bg-muted/60 flex items-center justify-center border-r border-border/40">
+          <div className="shrink-0 w-12 bg-muted/60 flex items-center justify-center border-r border-border-subtle">
             <Globe className="size-5 text-muted-foreground group-hover:text-primary transition-colors" />
           </div>
         )}

@@ -139,7 +139,7 @@ export function UserHomeClient({
       <button
         type="button"
         onClick={() => router.push(`/u/${slug}/pinned`)}
-        className="inline-flex items-center gap-4 rounded-xl border border-primary/30 bg-white dark:bg-primary/5 hover:bg-yellow-50 dark:hover:bg-primary/10 transition-colors p-3 text-left max-w-[420px] w-full"
+        className="inline-flex items-center gap-4 rounded-xl border border-primary/30 bg-card dark:bg-primary/5 hover:bg-yellow-50 dark:hover:bg-primary/10 transition-colors p-3 text-left max-w-[420px] w-full"
       >
         {pinnedImages.length > 0 ? (
           <div className="relative h-[54px] w-[120px] shrink-0">
@@ -174,7 +174,7 @@ export function UserHomeClient({
 
   if (notFound) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm flex flex-col items-center justify-center gap-3 sm:mt-6 sm:rounded-t-xl">
+      <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen flex flex-col items-center justify-center gap-3 sm:mt-6">
         <p className="text-sm text-muted-foreground">该用户主页不存在</p>
         <Link href="/" className="text-xs text-primary hover:underline">返回首页</Link>
       </main>
@@ -183,7 +183,7 @@ export function UserHomeClient({
 
   if (!profileUser) {
     return (
-      <main className="flex-1 w-full max-w-xl mx-auto bg-card min-h-screen border-x border-border shadow-sm flex items-center justify-center sm:mt-6 sm:rounded-t-xl">
+      <main className="flex-1 w-full mx-auto max-w-[var(--theme-content-max-width)] app-frame min-h-screen flex items-center justify-center sm:mt-6">
         <div className="flex flex-col items-center gap-2 text-muted-foreground">
           <div className="size-5 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin" />
           <span className="text-xs">加载中...</span>

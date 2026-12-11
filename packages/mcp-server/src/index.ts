@@ -7,6 +7,7 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import fs from "fs/promises";
+import { readFileSync } from "node:fs";
 import path from "path";
 
 // Configuration from environment variables
@@ -156,11 +157,16 @@ async function uploadSingleMedia(
   return data.media;
 }
 
+// 版本号单一来源：packages/mcp-server/package.json
+const pkg = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8")
+) as { version: string };
+
 // Initialize MCP Server
 const server = new Server(
   {
     name: "jotify-moment-mcp",
-    version: "0.2.0",
+    version: pkg.version,
   },
   {
     capabilities: {

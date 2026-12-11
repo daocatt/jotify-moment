@@ -23,6 +23,10 @@ await esbuild.build({
     "@": path.join(rootDir, "src"),
   },
   outfile: path.join(rootDir, "dist/server.mjs"),
+  // 生产打包时把开发专用开关固定为 false（/design 等开发工具随之关闭）
+  define: {
+    __JOTIFY_DEV__: "false",
+  },
   banner: {
     js: `if (typeof process.loadEnvFile === "function") {
   try {

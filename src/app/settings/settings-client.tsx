@@ -17,7 +17,8 @@ import {
   updatePrivacySettingsAction,
 } from "@/app/actions/admin";
 import { checkCustomDomainAvailabilityAction } from "@/app/actions/posts";
-import { THEME_LIST } from "@/lib/theme-resolver";
+import { THEME_LIST, describeThemeLayout } from "@/lib/theme-resolver";
+import { cn } from "@/lib/utils";
 import {
   getApiTokensAction,
   createApiTokenAction,
@@ -244,7 +245,7 @@ function TokensSettingsPanel() {
               <select
                 value={expiresDays}
                 onChange={(e) => setExpiresDays(Number(e.target.value))}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 text-foreground dark:bg-zinc-900"
+                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 text-foreground dark:bg-input/20"
               >
                 <option value={0} className="bg-background text-foreground">永不过期 (推荐用于长期运行的 Agent)</option>
                 <option value={7} className="bg-background text-foreground">7 天</option>
@@ -316,7 +317,7 @@ function TokensSettingsPanel() {
             <div className="w-full bg-amber-50 dark:bg-amber-950/30 border border-amber-500/20 text-amber-800 dark:text-amber-300 p-3 rounded-md text-[11px] space-y-1.5 overflow-hidden">
               <p className="font-semibold">使用指南：</p>
               <p>在 Agent 或 MCP 的环境变量中配置：</p>
-              <div className="font-mono bg-amber-100/60 dark:bg-zinc-900 p-2 rounded text-[11px] break-all select-all border border-amber-300/30 dark:border-zinc-800">
+              <div className="font-mono bg-amber-100/60 dark:bg-input/20 p-2 rounded text-[11px] break-all select-all border border-amber-300/30 dark:border-border">
                 JOTIFY_API_TOKEN={newlyCreatedToken}
               </div>
             </div>
@@ -651,17 +652,17 @@ export function SettingsClient({ user }: SettingsClientProps) {
 
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border/80 pb-4">
+        <div className="flex items-center justify-between border-b border-border-subtle pb-4">
           <div className="flex items-center gap-3">
             <Link
               href={user.slug ? `/u/${user.slug}` : "/"}
-              className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors"
+              className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               title="返回"
             >
               <ArrowLeft size={18} />
             </Link>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-foreground">个人设置</h1>
+              <h1 className="text-xl font-bold tracking-[-0.02em] text-foreground">个人设置</h1>
               <p className="text-xs text-muted-foreground mt-0.5">管理您的个人资料、API 密钥与偏好配置</p>
             </div>
           </div>
@@ -687,11 +688,12 @@ export function SettingsClient({ user }: SettingsClientProps) {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap text-left ${
+                  className={cn(
+                    "flex items-center gap-2.5 whitespace-nowrap rounded-md px-3.5 py-2.5 text-left text-xs font-medium transition-colors",
                     isActive
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-                  }`}
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                  )}
                 >
                   <Icon size={15} />
                   <span>{tab.label}</span>
@@ -702,7 +704,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
 
           {/* Content Area */}
           <div className="md:col-span-3">
-            <div className="bg-card border border-border/70 rounded-xl p-5 md:p-6 shadow-sm">
+            <div className="rounded-lg border border-border bg-card p-5 shadow-xs md:p-6">
               {/* Tab 1: Profile */}
               {activeTab === "profile" && (
                 <form onSubmit={handleProfileSubmit} className="space-y-6">
@@ -714,7 +716,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                   {user.role !== "guest" && (
                     <div className="space-y-1.5">
                       <label className="text-xs font-medium text-foreground">主页封面背景</label>
-                      <div className="relative h-36 w-full bg-muted rounded-lg overflow-hidden group border border-border/80">
+                      <div className="relative h-36 w-full bg-muted rounded-lg overflow-hidden group border border-border">
                         {coverImage ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={coverImage} alt="Cover" className="h-full w-full object-cover" />
@@ -745,7 +747,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                   )}
 
                   <div className="flex items-start gap-4">
-                    <div className="relative size-16 rounded-xl overflow-hidden bg-muted group border border-border shrink-0 shadow-sm">
+                    <div className="relative size-16 overflow-hidden rounded-lg bg-muted group border border-border shrink-0 shadow-xs">
                       {avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={avatar} alt="Avatar" className="h-full w-full object-cover" />
@@ -811,7 +813,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                       </div>
 
                       {globalCustomDomainsAllowed && user.allowCustomDomain === true && (
-                        <div className="space-y-2 p-3.5 bg-muted/40 rounded-xl border border-border/70">
+                        <div className="space-y-2 p-3.5 bg-muted/40 rounded-xl border border-border">
                           <div className="flex items-center justify-between">
                             <label className="text-xs font-medium text-foreground">独立自定义域名</label>
                             {customDomain && customDomain.trim() === (user.customDomain || "").trim() && (
@@ -840,7 +842,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                             value={customDomain}
                             onChange={(e) => setCustomDomain(e.target.value)}
                           />
-                          <div className="text-[11px] text-muted-foreground space-y-1 bg-background/60 p-2.5 rounded-lg border border-border/50">
+                          <div className="text-[11px] text-muted-foreground space-y-1 bg-background/60 p-2.5 rounded-lg border border-border">
                             <p className="font-medium text-foreground/90">DNS 解析与审核说明：</p>
                             <p>1. 请前往域名解析服务商，添加一条 <span className="font-semibold text-foreground">CNAME</span> 记录，将主机记录指向：<code className="text-[11px] bg-muted px-1.5 py-0.5 rounded text-foreground font-mono select-all font-semibold">{cnameTarget}</code></p>
                             <p>2. 添加或修改自定义域名后需经管理员审核，审核通过后方可生效并自动签发 SSL 证书。</p>
@@ -848,7 +850,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                         </div>
                       )}
 
-                      <div className="border-t border-border/80 pt-4 space-y-3">
+                      <div className="border-t border-border-subtle pt-4 space-y-3">
                         <h3 className="text-xs font-semibold text-foreground">社交网络与链接</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1">
@@ -978,23 +980,53 @@ export function SettingsClient({ user }: SettingsClientProps) {
                         key={themeItem.id}
                         type="button"
                         onClick={() => setSelectedTheme(themeItem.id)}
-                        className={`flex items-center justify-between p-3.5 border rounded-lg text-left transition-all ${
+                        className={cn(
+                          "flex items-center justify-between gap-3 rounded-lg border p-3 text-left transition-colors",
                           selectedTheme === themeItem.id
-                            ? "border-primary bg-primary/5 text-foreground ring-1 ring-primary"
-                            : "border-border hover:border-muted-foreground/30 text-muted-foreground"
-                        }`}
+                            ? "border-primary/40 bg-primary/5 ring-1 ring-primary/30"
+                            : "border-border hover:border-border hover:bg-muted/40"
+                        )}
                       >
-                        <div className="flex-1 min-w-0">
-                          <div className="font-medium text-sm text-foreground">
-                            {themeItem.name} <span className="text-[11px] text-muted-foreground font-normal">v{themeItem.version}</span>
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
+                          {/* Mini structural preview */}
+                          <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-muted/60 p-1">
+                            <div
+                              className={cn(
+                                "h-full w-full bg-card",
+                                themeItem.features.layout.frame === "flat"
+                                  ? "rounded-none"
+                                  : "rounded-sm border border-border"
+                              )}
+                            />
                           </div>
-                          <div className="text-xs text-muted-foreground mt-1">
-                            作者: {themeItem.author} · 模式: {themeItem.features.supportedModes.join(", ")}
-                          </div>
-                          <div className="text-xs text-muted-foreground mt-0.5">
-                            顶部封面: {themeItem.features.showCoverImage ? "显示" : "隐藏"}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-sm font-medium text-foreground">
+                                {themeItem.name}
+                              </span>
+                              <span className="text-[11px] font-normal text-muted-foreground">
+                                v{themeItem.version}
+                              </span>
+                              {themeItem.default && (
+                                <span className="rounded-xs bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary">
+                                  默认
+                                </span>
+                              )}
+                            </div>
+                            {themeItem.description && (
+                              <div className="mt-0.5 truncate text-xs text-muted-foreground">
+                                {themeItem.description}
+                              </div>
+                            )}
+                            <div className="mt-0.5 text-[11px] text-muted-foreground/80">
+                              {describeThemeLayout(themeItem)} ·{" "}
+                              {themeItem.features.supportedModes.join(" / ")}
+                            </div>
                           </div>
                         </div>
+                        {selectedTheme === themeItem.id && (
+                          <CheckCircle className="size-4 shrink-0 text-primary" />
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1022,7 +1054,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
                         <div className="text-xs text-green-600 font-semibold flex items-center gap-1.5">
                           <CheckCircle size={15} /> 已成功绑定 Telegram
                         </div>
-                        <div className="bg-zinc-50 dark:bg-zinc-950 border border-border p-3 rounded-md text-xs font-mono">
+                        <div className="bg-muted/40 border border-border p-3 rounded-md text-xs font-mono">
                           绑定账号: @{telegram || "已绑定"}
                         </div>
                         <Button
@@ -1042,7 +1074,7 @@ export function SettingsClient({ user }: SettingsClientProps) {
 
                         {tgBindToken ? (
                           <div className="space-y-3">
-                            <div className="bg-zinc-50 dark:bg-zinc-950 border border-border p-3.5 rounded-lg text-xs space-y-2.5">
+                            <div className="bg-muted/40 border border-border p-3.5 rounded-lg text-xs space-y-2.5">
                               <p className="font-semibold text-foreground">绑定方式 1 (推荐)：</p>
                               <a
                                 href={`https://t.me/${tgBotName}?start=${tgBindToken}`}

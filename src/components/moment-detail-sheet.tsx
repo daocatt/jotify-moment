@@ -191,7 +191,7 @@ export function MomentDetailSheet({
           // Follow the finger 1:1 while dragging; ease into place otherwise.
           transition: dragging ? "none" : `transform ${DURATION}ms cubic-bezier(0.32,0.72,0,1)`,
         }}
-        className="absolute inset-x-0 bottom-0 flex flex-col bg-card rounded-t-2xl border-t border-border shadow-[0_-8px_40px_rgba(0,0,0,0.18)] overflow-hidden"
+        className="absolute inset-x-0 bottom-0 flex flex-col bg-card rounded-t-xl border-t border-border shadow-lg overflow-hidden"
       >
         {/* Grab handle + header, fixed above the scrolling content */}
         <div
