@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { TimelineShell, type PostData } from "@/components/timeline-shell";
 import { getPostsAction, getPinnedPreviewAction } from "@/app/actions/posts";
@@ -54,6 +54,15 @@ export function HomeClient({
         bio: res.profile.desc || null,
         coverImage: res.profile.cover || null,
       });
+    } else {
+      // 请求失败时用占位资料兜底，否则 !profile 分支会一直停在“加载中”
+      setProfile({
+        name: SITE_PROFILE_PLACEHOLDER,
+        slug: null,
+        avatar: null,
+        bio: null,
+        coverImage: null,
+      });
     }
   }, []);
 
@@ -90,6 +99,17 @@ export function HomeClient({
 
   // fetchPinned is now only called on handleRefresh and handlePostCreated
   // as the initial pinned posts are preloaded via SSR.
+
+  // 从其他路由（如 /login）客户端跳转回来时没有 SSR 初始数据，
+  // initialProfile 为 undefined 会让下面的 !profile 分支永远停在“加载中”。
+  // 首次挂载时补齐缺失的数据。
+  useEffect(() => {
+    if (!initialProfile) fetchProfile();
+    if (!initialProfile || initialPosts.length === 0) fetchPosts();
+    if (!initialProfile) fetchPinned();
+    // 仅在首次挂载时执行：initial* 是 SSR 注入的静态值
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLoadMore = useCallback(() => {
     fetchPosts(true);
