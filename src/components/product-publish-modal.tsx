@@ -5,6 +5,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { createPostAction } from "@/app/actions/posts";
 import { toast } from "sonner";
 import {
@@ -12,23 +19,18 @@ import {
   Plus,
   Trash2,
   Loader2,
-  Bot,
-  Globe,
-  Smartphone,
-  Puzzle,
-  Wrench,
   Grid3X3,
   SlidersHorizontal,
 } from "lucide-react";
 import type { PostData } from "@/components/timeline-shell";
 
 const CATEGORIES = [
-  { id: "web_app", label: "Web 应用", icon: Globe },
-  { id: "mobile_app", label: "移动 App", icon: Smartphone },
-  { id: "agent", label: "AI 应用", icon: Bot },
-  { id: "extension", label: "插件", icon: Puzzle },
-  { id: "tool", label: "工具", icon: Wrench },
-  { id: "other", label: "其他", icon: Rocket },
+  { id: "web_app", label: "Web 应用" },
+  { id: "mobile_app", label: "移动 App" },
+  { id: "agent", label: "AI 应用" },
+  { id: "extension", label: "插件" },
+  { id: "tool", label: "工具" },
+  { id: "other", label: "其他" },
 ];
 
 interface ProductPublishModalProps {
@@ -46,6 +48,8 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
   const [github, setGithub] = useState("");
   const [contact, setContact] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const logoInputRef = useRef<HTMLInputElement>(null);
 
   // Media files (up to 9 images)
   const [mediaFiles, setMediaFiles] = useState<
@@ -104,6 +108,34 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
 
   const handleRemoveImage = (index: number) => {
     setMediaFiles((prev) => prev.filter((_, idx) => idx !== index));
+  };
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("请选择图片文件");
+      e.target.value = "";
+      return;
+    }
+
+    setUploadingLogo(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/upload?biz=moment", { method: "POST", body: formData });
+      const data = await res.json();
+      if (data.error) {
+        toast.error(data.error);
+      } else {
+        setLogoUrl(data.url);
+      }
+    } catch {
+      toast.error("Logo 上传失败");
+    } finally {
+      setUploadingLogo(false);
+      e.target.value = "";
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -183,44 +215,39 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-          {/* Category Selector */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground">类型分类</label>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-              {CATEGORIES.map((cat) => {
-                const Icon = cat.icon;
-                const selected = category === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategory(cat.id)}
-                    className={`flex flex-col items-center justify-center p-2 rounded-lg border text-xs gap-1 transition-all cursor-pointer ${
-                      selected
-                        ? "border-primary bg-primary/10 text-primary font-medium"
-                        : "border-border-subtle hover:bg-muted text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Icon size={16} />
-                    <span className="text-[11px] truncate">{cat.label}</span>
-                  </button>
-                );
-              })}
+          {/* 分类 + 产品名称：同一行 */}
+          <div className="flex gap-2">
+            <div className="w-32 shrink-0 space-y-1.5">
+              <label className="text-xs font-medium text-foreground">分类</label>
+              <Select
+                value={category}
+                onValueChange={(v) => setCategory(String(v))}
+                items={Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]))}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CATEGORIES.map((cat) => (
+                    <SelectItem key={cat.id} value={cat.id}>
+                      {cat.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-          </div>
-
-          {/* Product Name */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground">
-              产品名称 <span className="text-red-500">*</span>
-            </label>
-            <Input
-              placeholder="例如: Pixel Ivy"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-              required
-            />
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <label className="text-xs font-medium text-foreground">
+                产品名称 <span className="text-red-500">*</span>
+              </label>
+              <Input
+                placeholder="例如: Pixel Ivy"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                required
+              />
+            </div>
           </div>
 
           {/* Slogan / Tagline */}
@@ -237,9 +264,54 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
             />
           </div>
 
-          {/* Links: Product Link, Open Source & Source Code, Contact */}
+          {/* 产品 Logo 上传 */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground">产品 Logo</label>
+            <div className="flex items-center gap-3">
+              {logoUrl ? (
+                <div className="relative size-14 shrink-0 rounded-lg overflow-hidden border border-border bg-muted group">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={logoUrl} alt="产品 Logo" className="w-full h-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => setLogoUrl("")}
+                    className="absolute inset-0 bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+                    title="移除 Logo"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => logoInputRef.current?.click()}
+                  disabled={uploadingLogo}
+                  className="size-14 shrink-0 rounded-lg border border-dashed border-border hover:border-primary/50 bg-muted/30 hover:bg-muted/60 transition-colors flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  title="上传产品 Logo"
+                >
+                  {uploadingLogo ? (
+                    <Loader2 size={16} className="animate-spin text-primary" />
+                  ) : (
+                    <Plus size={16} />
+                  )}
+                </button>
+              )}
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                {uploadingLogo ? "上传中..." : logoUrl ? "点击图片可移除" : "可选，建议使用方形图片"}
+              </p>
+            </div>
+            <input
+              ref={logoInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleLogoUpload}
+              className="hidden"
+            />
+          </div>
+
+          {/* 链接：产品链接 / 源码 / 联系信息 */}
           <div className="space-y-3 rounded-lg border border-border p-3 bg-muted/20">
-            <label className="text-xs font-medium text-foreground block">直达与体验链接</label>
+            <label className="text-xs font-medium text-foreground block">链接</label>
 
             {/* 1. 产品链接 */}
             <div className="space-y-1">
@@ -378,17 +450,6 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
               accept="image/*"
               onChange={handleImageUpload}
               className="hidden"
-            />
-          </div>
-
-          {/* Logo URL (Optional) */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground">图标 / Logo 链接 (可选)</label>
-            <Input
-              placeholder="https://... 或留空使用默认图标"
-              value={logoUrl}
-              onChange={(e) => setLogoUrl(e.target.value)}
-              className="text-xs"
             />
           </div>
 

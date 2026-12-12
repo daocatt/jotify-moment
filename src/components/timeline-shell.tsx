@@ -942,13 +942,8 @@ export function TimelineShell({
                 <div className="size-6 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
                   <Pen size={12} />
                 </div>
-                <div>
-                  <div className="font-medium text-foreground">
-                    {editorOpen ? "收起发布区域" : "发布日常动态"}
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    {editorOpen ? "关闭当前的动态编辑框" : "记录想法、图文与生活"}
-                  </div>
+                <div className="font-medium text-foreground">
+                  {editorOpen ? "收起发布区域" : "发布动态"}
                 </div>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -958,10 +953,7 @@ export function TimelineShell({
                 <div className="size-6 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
                   <Rocket size={12} />
                 </div>
-                <div>
-                  <div className="font-medium text-foreground">发布作品</div>
-                  <div className="text-xs text-muted-foreground">在 moments 分享你的作品</div>
-                </div>
+                <div className="font-medium text-foreground">发布作品</div>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
