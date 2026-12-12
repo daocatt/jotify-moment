@@ -1,9 +1,9 @@
-import { serialize, type CookieSerializeOptions } from "cookie";
+import { serialize, type SerializeOptions } from "cookie";
 
 export class NextResponse extends Response {
   cookies = {
-    set: (name: string, value: string, options?: CookieSerializeOptions) => {
-      const opts: CookieSerializeOptions = {
+    set: (name: string, value: string, options?: SerializeOptions) => {
+      const opts: SerializeOptions = {
         path: "/",
         ...(options || {}),
       };

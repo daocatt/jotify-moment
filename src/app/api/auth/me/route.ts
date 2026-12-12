@@ -37,7 +37,8 @@ export async function GET() {
         publicHomepage: user.publicHomepage,
       },
     });
-  } catch {
+  } catch (error) {
+    console.error("[auth/me] failed:", error);
     return NextResponse.json({ user: null }, { status: 500 });
   }
 }
