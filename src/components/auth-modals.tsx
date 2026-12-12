@@ -15,7 +15,10 @@ import { toast } from "sonner";
 import { loginAction, registerAction, sendVerificationCodeAction, sendResetPasswordLinkAction } from "@/app/actions/auth";
 import { getPublicSettingsAction } from "@/app/actions/admin";
 
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+// Vite 在构建时把 import.meta.env 内联进客户端产物；process.env 只在 Node 端有效，
+// 浏览器里永远是 undefined，会导致 Turnstile 静默不渲染。envPrefix 见 vite.config.ts。
+const TURNSTILE_SITE_KEY =
+  (import.meta.env?.NEXT_PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || "";
 const TURNSTILE_ENABLED = !!TURNSTILE_SITE_KEY;
 
 // Unified refined form styling
