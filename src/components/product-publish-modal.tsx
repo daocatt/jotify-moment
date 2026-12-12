@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -44,9 +43,6 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
   const [tagline, setTagline] = useState("");
   const [category, setCategory] = useState<string>("web_app");
   const [website, setWebsite] = useState("");
-  const [isOpenSource, setIsOpenSource] = useState(false);
-  const [github, setGithub] = useState("");
-  const [contact, setContact] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const logoInputRef = useRef<HTMLInputElement>(null);
@@ -154,8 +150,6 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
       const finalContent = `${name.trim()} - ${tagline.trim()}`;
       const links: Record<string, string> = {};
       if (website.trim()) links.website = website.trim();
-      if (github.trim()) links.github = github.trim();
-      if (contact.trim()) links.contact = contact.trim();
 
       const res = await createPostAction({
         content: finalContent,
@@ -165,7 +159,6 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
           name: name.trim(),
           tagline: tagline.trim(),
           category,
-          isOpenSource,
           links,
           logoUrl: logoUrl.trim() || undefined,
           imageLayout: mediaFiles.length >= 2 ? imageLayout : undefined,
@@ -183,9 +176,6 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
         setName("");
         setTagline("");
         setWebsite("");
-        setIsOpenSource(false);
-        setGithub("");
-        setContact("");
         setLogoUrl("");
         setMediaFiles([]);
         setImageLayout("grid");
@@ -205,26 +195,26 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
             <div className="size-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center">
               <Rocket size={18} />
             </div>
-            <div>
-              <DialogTitle className="text-base sm:text-lg">发布作品</DialogTitle>
-              <DialogDescription className="text-xs">
-                在moments 分享你的 作品
-              </DialogDescription>
-            </div>
+            <DialogTitle className="text-base sm:text-lg">发布作品</DialogTitle>
           </div>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-          {/* 分类 + 产品名称：同一行 */}
-          <div className="flex gap-2">
-            <div className="w-32 shrink-0 space-y-1.5">
-              <label className="text-xs font-medium text-foreground">分类</label>
+          {/* 产品名称：左侧分类选择器与输入框合并为同一控件 */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground">
+              产品名称 <span className="text-red-500">*</span>
+            </label>
+            <div className="flex h-9 w-full overflow-hidden rounded-md border border-input bg-background shadow-xs transition-all duration-150 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25 dark:border-border dark:bg-input/20">
               <Select
                 value={category}
                 onValueChange={(v) => setCategory(String(v))}
                 items={Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]))}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger
+                  aria-label="分类"
+                  className="h-full w-auto shrink-0 rounded-none border-0 bg-muted/40 pr-2 pl-2.5 text-xs font-medium shadow-none hover:bg-muted/70 active:scale-100 focus-visible:ring-0 dark:bg-muted/30"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -235,17 +225,14 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-            <div className="flex-1 min-w-0 space-y-1.5">
-              <label className="text-xs font-medium text-foreground">
-                产品名称 <span className="text-red-500">*</span>
-              </label>
+              <div className="w-px shrink-0 bg-border" />
               <Input
                 placeholder="例如: Pixel Ivy"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={60}
                 required
+                className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
               />
             </div>
           </div>
@@ -309,55 +296,14 @@ export function ProductPublishModal({ isOpen, onClose, onSuccess }: ProductPubli
             />
           </div>
 
-          {/* 链接：产品链接 / 源码 / 联系信息 */}
-          <div className="space-y-3 rounded-lg border border-border p-3 bg-muted/20">
-            <label className="text-xs font-medium text-foreground block">链接</label>
-
-            {/* 1. 产品链接 */}
-            <div className="space-y-1">
-              <span className="text-[11px] text-muted-foreground">产品链接</span>
-              <Input
-                placeholder="官网或体验 Demo 链接 (例如 https://...)"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                className="text-xs h-8 bg-background"
-              />
-            </div>
-
-            {/* 2. 是否开源 & 源码地址 */}
-            <div className="space-y-1.5 pt-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] text-muted-foreground">源码地址</span>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-medium text-muted-foreground">
-                    {isOpenSource ? "已开源" : "是否开源"}
-                  </span>
-                  <Switch checked={isOpenSource} onCheckedChange={setIsOpenSource} size="sm" />
-                </div>
-              </div>
-              <Input
-                placeholder="源码地址 (GitHub / Gitee 链接，可选)"
-                value={github}
-                onChange={(e) => {
-                  setGithub(e.target.value);
-                  if (e.target.value.trim() && !isOpenSource) {
-                    setIsOpenSource(true);
-                  }
-                }}
-                className="text-xs h-8 bg-background"
-              />
-            </div>
-
-            {/* 3. 联系信息 (建议telegram) */}
-            <div className="space-y-1 pt-1">
-              <span className="text-[11px] text-muted-foreground">联系信息 (建议 Telegram)</span>
-              <Input
-                placeholder="例如: https://t.me/username 或 @username、邮箱等"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                className="text-xs h-8 bg-background"
-              />
-            </div>
+          {/* 产品链接 */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground">链接</label>
+            <Input
+              placeholder="官网或体验 Demo 链接 (例如 https://...)"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
           </div>
 
           {/* Product Images (Max 9) */}
