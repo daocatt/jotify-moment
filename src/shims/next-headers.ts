@@ -24,6 +24,9 @@ export async function cookies() {
       const val = currentCookies?.get(name);
       return val ? { name, value: val } : undefined;
     },
+    has(name: string) {
+      return currentCookies?.has(name) ?? false;
+    },
     getAll() {
       if (!currentCookies) return [];
       return Array.from(currentCookies.entries()).map(([name, value]) => ({ name, value }));

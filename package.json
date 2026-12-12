@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/scan-themes.js && npm run build:dev",
-    "dev": "tsx watch --env-file-if-exists=.env --exclude dist --exclude .next src/server.ts",
+    "dev": "tsx watch --tsconfig tsconfig.server.json --env-file-if-exists=.env --exclude dist --exclude .next src/server.ts",
     "build:dev": "vite build --mode development && vite build --ssr --mode development",
     "prebuild": "node scripts/scan-themes.js",
     "build": "vite build && vite build --ssr && node scripts/build-server.mjs",
@@ -30,6 +30,7 @@
     "better-auth": "^1.6.22",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cookie": "^1.1.1",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.2",
     "highlight.js": "^11.12.0",
