@@ -7,7 +7,7 @@
 FROM node:24.24.0-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --legacy-peer-deps
+RUN npm ci
 COPY . .
 RUN npx -y esbuild src/db/migrate.ts --bundle --platform=node --target=node24 --outfile=src/db/migrate.js
 RUN npx -y esbuild src/db/cleanup.ts --bundle --platform=node --target=node24 --outfile=src/db/cleanup.js
@@ -23,7 +23,7 @@ ENV BETTER_AUTH_URL=$BETTER_AUTH_URL
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
 RUN npm run build
-RUN npm prune --production --legacy-peer-deps
+RUN npm prune --omit=dev
 
 FROM node:24.24.0-alpine AS runner
 WORKDIR /app
