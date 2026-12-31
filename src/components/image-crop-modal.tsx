@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import ReactCrop, { type Crop, type PixelCrop, centerCrop, makeAspectCrop } from "react-image-crop";
+import { ReactCrop, type Crop, type PixelCrop, centerCrop, makeAspectCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -92,8 +92,8 @@ export function ImageCropModal({ isOpen, imageSrc, aspect, title, onConfirm, onC
         <div className="flex items-center justify-center bg-muted/50 rounded overflow-hidden">
           <ReactCrop
             crop={crop}
-            onChange={(c) => setCrop(c)}
-            onComplete={(c) => setCompletedCrop(c)}
+            onChange={(c: Crop) => setCrop(c)}
+            onComplete={(c: PixelCrop) => setCompletedCrop(c)}
             aspect={aspect}
             minWidth={50}
             minHeight={50}

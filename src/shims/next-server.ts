@@ -1,4 +1,4 @@
-import { serialize, type SerializeOptions } from "cookie";
+import { serialize, type SerializeOptions } from "./cookie-serialize";
 
 export class NextResponse extends Response {
   cookies = {

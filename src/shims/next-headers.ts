@@ -1,4 +1,4 @@
-import { serialize } from "cookie";
+import { serialize } from "./cookie-serialize";
 
 let currentHeaders: Headers | null = null;
 let currentCookies: Map<string, string> | null = null;

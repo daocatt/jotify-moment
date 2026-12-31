@@ -218,7 +218,7 @@ app.post("/api/action/:name", async (c) => {
   setServerContext(c.req.raw.headers, cookieMap);
 
   try {
-    const body = await c.req.json().catch(() => ({ args: [] }));
+    const body = (await c.req.json().catch(() => ({ args: [] }))) as { args?: unknown[] };
     const args = Array.isArray(body?.args) ? body.args : [];
     const result = await fn(...args);
 

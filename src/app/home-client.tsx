@@ -104,9 +104,13 @@ export function HomeClient({
   // initialProfile 为 undefined 会让下面的 !profile 分支永远停在“加载中”。
   // 首次挂载时补齐缺失的数据。
   useEffect(() => {
-    if (!initialProfile) fetchProfile();
-    if (!initialProfile || initialPosts.length === 0) fetchPosts();
-    if (!initialProfile) fetchPinned();
+    // 延迟到下一帧再触发，避免在 effect 内同步 setState 引发级联渲染
+    const t = setTimeout(() => {
+      if (!initialProfile) fetchProfile();
+      if (!initialProfile || initialPosts.length === 0) fetchPosts();
+      if (!initialProfile) fetchPinned();
+    }, 0);
+    return () => clearTimeout(t);
     // 仅在首次挂载时执行：initial* 是 SSR 注入的静态值
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
